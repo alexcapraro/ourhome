@@ -296,7 +296,7 @@ button.ty.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
 .gr.pr{height:52px}
 .gr.tk{height:36px}
 .gr.tk .nm{padding-left:36px;font-size:13px;color:var(--ink-body)}
-.gbar{position:absolute;top:14px;height:24px;border-radius:2px;touch-action:none;cursor:grab}
+.gbar{position:absolute;top:14px;height:24px;border-radius:2px;touch-action:pan-x pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .gr.tk .gbar{top:10px;height:16px}
 .gbar.done{opacity:.45}
 .gdia{position:absolute;width:14px;height:14px;background:var(--ink);transform:translate(-50%,-50%) rotate(45deg);top:50%}
@@ -362,6 +362,32 @@ input.sr:focus-visible + .ty{outline:2px solid var(--ink);outline-offset:2px}
 .grid2>*,.grid3>*{min-width:0}
 .f input[type=date],.f input[type=time]{min-width:0;max-width:100%}
 @media (max-width:600px){.gr.pr .nm .sw,.gr.pr .nm .mono{display:none}.gr.pr .nm .iconbtn{width:22px}}
+a.rl{color:inherit;text-decoration:none;display:block}
+a.rl:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:2px}
+.toast{flex-wrap:wrap;justify-content:center}
+.banner{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--warn-tint);border-left:3px solid var(--warn);padding:10px 12px;border-radius:2px;margin-bottom:12px;font-size:14px}
+.banner.info{background:var(--chip);border-left-color:var(--ink)}
+.cmp{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:12px;overflow-x:auto;padding-bottom:6px}
+.cmp .card{display:flex;flex-direction:column;gap:8px;padding:12px}
+.cmp .card.win{border-color:var(--done);box-shadow:inset 0 0 0 1px var(--done)}
+.cmp dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:0;font-size:13px}
+.cmp dt{color:var(--ink-3)}.cmp dd{margin:0;font-family:var(--font-mono)}
+.ba{position:relative;overflow:hidden;border-radius:var(--radius-card);background:var(--chip);touch-action:pan-y;user-select:none}
+.ba img{width:100%;display:block}
+.ba .after{position:absolute;inset:0;overflow:hidden;border-right:2px solid var(--card)}
+.ba .after img{height:100%;width:auto;max-width:none;object-fit:cover}
+.ba input{position:absolute;inset:auto 0 8px 0;width:90%;margin:0 5%}
+.ba .lbl2{position:absolute;top:8px;font:600 11px/14px var(--font-body);letter-spacing:.08em;background:var(--card);padding:2px 6px;border-radius:2px}
+.bars .b{display:grid;grid-template-columns:minmax(90px,30%) 1fr auto;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--rule-soft);font-size:14px}
+.bars .b i{display:block;height:10px;background:var(--ink-2);border-radius:1px}
+.bars .b i.over{background:var(--warn)}
+.bars .b .tr{background:var(--rule-soft);height:10px;position:relative;border-radius:1px}
+.bars .b .tr em{position:absolute;top:-3px;height:16px;border-left:1.5px solid var(--ink)}
+.cmt{padding:10px 0;border-bottom:1px solid var(--rule-soft);display:flex;gap:10px}
+.cmt p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:20px}
+.quote-warn{color:var(--warn);font-size:12px;font-weight:600}
+@media (max-width:600px){.cal .ev{color:transparent}}
+.cal .d.out .n{color:var(--ink-2)}
 
 </style>
 </head>
@@ -377,17 +403,17 @@ input.sr:focus-visible + .ty{outline:2px solid var(--ink);outline-offset:2px}
    Leave blank to be asked on first launch (stored on this device only).
    ===================================================================== */
 const CONFIG = {
-  supabaseUrl: '',
-  supabaseKey: '',
+  supabaseUrl: 'https://adqnwfftqaqrebnoiszi.supabase.co',
+  supabaseKey: 'sb_publishable_Ea_Nqy-UmtXoQ84x7p4CYA_TvYvnOX6',
   appName: 'Our House',
 };
 
-const APP_VERSION = '0.1.0';
-const SUPABASE_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
+const APP_VERSION = '0.2.0';
+const SUPABASE_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js';
 
 /* Writable columns per table, generated from supabase/schema.sql.
    created_by / created_at / updated_at are set by the server. */
-const COLS = {"activity":["id","household_id","verb","target_type","target_id","summary","deleted_at"],"assets":["id","household_id","storage_path","thumb_path","mime","width","height","bytes","dominant_hex","deleted_at"],"capture_tokens":["id","household_id","user_id","label","token_hash","last_used_at","revoked_at","deleted_at"],"categories":["id","household_id","name","icon","colour_token","sort","deleted_at"],"checklist_items":["id","household_id","task_id","body","done","sort","deleted_at"],"comments":["id","household_id","target_type","target_id","body","deleted_at"],"contacts":["id","household_id","name","business","trade","phone","email","website","licence_no","licence_checked_on","licence_status","insurance_notes","rating","notes","deleted_at"],"decision_options":["id","household_id","decision_id","label","target_type","target_id","sort","deleted_at"],"decision_votes":["id","household_id","decision_id","option_id","user_id","deleted_at"],"decisions":["id","household_id","project_id","question","status","outcome_option_id","reason","decided_on","deleted_at"],"documents":["id","household_id","kind","title","asset_id","doc_date","expires_on","project_id","item_id","contact_id","notes","deleted_at"],"finish_usages":["id","household_id","finish_id","space_id","surface","applied_on","deleted_at"],"finishes":["id","household_id","kind","brand","product_range","name","code","sheen","product_type","base","tint_formula","batch_no","hex","swatch_asset_id","supplier_contact_id","supplier_text","label_asset_id","leftover_l","leftover","notes","deleted_at"],"household_invites":["id","household_id","email","display_name","invited_by","accepted_at"],"household_members":["household_id","user_id","display_name","colour","role"],"households":["id","name","suburb","year_built","deleted_at"],"item_alternatives":["id","household_id","item_id","alt_item_id","deleted_at"],"item_links":["id","household_id","item_id","url","retailer","title","image_url","price","sku","price_checked_on","is_primary","sort","deleted_at"],"items":["id","household_id","project_id","task_id","name","store","sku","unit_price","qty","unit","w_mm","d_mm","h_mm","colour","finish_id","image_asset_id","status","in_cart","ordered_on","expected_delivery","delivered_on","warranty_until","notes","sort","deleted_at"],"measurements":["id","household_id","space_id","project_id","task_id","item_id","group_name","label","kind","value","unit","qty","measured_on","measured_by","photo_asset_id","notes","sort","deleted_at"],"moodboard_elements":["id","household_id","project_id","space_id","kind","asset_id","url","link_title","hex","finish_id","item_id","body","caption","pinned","x","y","w","h","sort","deleted_at"],"paint_jobs":["id","household_id","finish_id","primer_finish_id","space_id","project_id","task_id","item_id","surface","area_m2","coats","coverage_m2_per_l","litres_bought","tins","status","applied_on","notes","deleted_at"],"payments":["id","household_id","project_id","task_id","quote_id","contact_id","amount","paid_on","paid_by_user_id","kind","method","note","deleted_at"],"project_spaces":["id","household_id","project_id","space_id","deleted_at"],"project_tags":["id","household_id","project_id","tag_id","deleted_at"],"projects":["id","household_id","title","category_id","status","priority","impact","effort","lead_user_id","start_date","end_date","target_date","target_label","started_at","budget_estimate","contingency_pct","description","cover_asset_id","waiting_on","is_template","sort","completed_at","deleted_at"],"quotes":["id","household_id","contact_id","project_id","task_id","amount_inc_gst","scope","exclusions","valid_until","deposit_amount","document_id","status","deleted_at"],"reactions":["id","household_id","target_type","target_id","user_id","value","deleted_at"],"recurring_tasks":["id","household_id","title","space_id","every_n","every_unit","next_due","last_done","notes","deleted_at"],"settings":["id","household_id","key","value","deleted_at"],"space_openings":["id","household_id","space_id","kind","width_m","height_m","qty","deleted_at"],"spaces":["id","household_id","name","level","length_m","width_m","height_m","cover_asset_id","notes","sort","deleted_at"],"tags":["id","household_id","name","deleted_at"],"task_dependencies":["id","household_id","task_id","depends_on_task_id","lag_days","deleted_at"],"tasks":["id","household_id","project_id","space_id","contact_id","title","type","status","in_inbox","assignee_user_id","assignee_both","start_date","end_date","start_time","end_time","due_date","is_milestone","time_estimate","cost_estimate","cost_actual","booking_date","reference_no","tools","waiting_on","notes","sort","completed_at","deleted_at"]};
+const COLS = {"activity":["id","household_id","verb","target_type","target_id","summary","deleted_at"],"assets":["id","household_id","storage_path","thumb_path","mime","width","height","bytes","dominant_hex","deleted_at"],"capture_tokens":["id","household_id","user_id","label","token_hash","purpose","last_used_at","revoked_at","deleted_at"],"categories":["id","household_id","name","icon","colour_token","sort","deleted_at"],"checklist_items":["id","household_id","task_id","body","done","sort","deleted_at"],"comments":["id","household_id","target_type","target_id","body","deleted_at"],"contacts":["id","household_id","name","business","trade","phone","email","website","licence_no","licence_checked_on","licence_status","insurance_notes","rating","notes","deleted_at"],"decision_options":["id","household_id","decision_id","label","target_type","target_id","sort","deleted_at"],"decision_votes":["id","household_id","decision_id","option_id","user_id","deleted_at"],"decisions":["id","household_id","project_id","question","status","outcome_option_id","reason","decided_on","deleted_at"],"documents":["id","household_id","kind","title","asset_id","doc_date","expires_on","project_id","item_id","contact_id","notes","deleted_at"],"finish_usages":["id","household_id","finish_id","space_id","surface","applied_on","deleted_at"],"finishes":["id","household_id","kind","brand","product_range","name","code","sheen","product_type","base","tint_formula","batch_no","hex","swatch_asset_id","supplier_contact_id","supplier_text","label_asset_id","leftover_l","leftover","notes","deleted_at"],"household_invites":["id","household_id","email","display_name","invited_by","accepted_at"],"household_members":["household_id","user_id","display_name","colour","role"],"households":["id","name","suburb","year_built","deleted_at"],"item_alternatives":["id","household_id","item_id","alt_item_id","deleted_at"],"item_links":["id","household_id","item_id","url","retailer","title","image_url","price","sku","price_checked_on","is_primary","sort","deleted_at"],"items":["id","household_id","project_id","task_id","name","store","sku","unit_price","qty","unit","w_mm","d_mm","h_mm","colour","finish_id","image_asset_id","status","in_cart","ordered_on","expected_delivery","delivered_on","warranty_until","notes","sort","deleted_at"],"measurements":["id","household_id","space_id","project_id","task_id","item_id","group_name","label","kind","value","unit","qty","measured_on","measured_by","photo_asset_id","notes","sort","deleted_at"],"moodboard_elements":["id","household_id","project_id","space_id","kind","asset_id","url","link_title","hex","finish_id","item_id","body","caption","pinned","x","y","w","h","sort","deleted_at"],"paint_jobs":["id","household_id","finish_id","primer_finish_id","space_id","project_id","task_id","item_id","surface","area_m2","coats","coverage_m2_per_l","litres_bought","tins","status","applied_on","notes","deleted_at"],"payments":["id","household_id","project_id","task_id","quote_id","contact_id","amount","paid_on","paid_by_user_id","kind","method","note","deleted_at"],"project_spaces":["id","household_id","project_id","space_id","deleted_at"],"project_tags":["id","household_id","project_id","tag_id","deleted_at"],"projects":["id","household_id","title","category_id","status","priority","impact","effort","lead_user_id","start_date","end_date","target_date","target_label","started_at","budget_estimate","contingency_pct","description","cover_asset_id","waiting_on","before_asset_id","after_asset_id","is_template","sort","completed_at","deleted_at"],"quotes":["id","household_id","contact_id","project_id","task_id","amount_inc_gst","scope","exclusions","valid_until","deposit_amount","document_id","status","deleted_at"],"reactions":["id","household_id","target_type","target_id","user_id","value","deleted_at"],"recurring_tasks":["id","household_id","title","space_id","every_n","every_unit","next_due","last_done","notes","deleted_at"],"settings":["id","household_id","key","value","deleted_at"],"space_openings":["id","household_id","space_id","kind","width_m","height_m","qty","deleted_at"],"spaces":["id","household_id","name","level","length_m","width_m","height_m","cover_asset_id","notes","sort","deleted_at"],"tags":["id","household_id","name","deleted_at"],"task_dependencies":["id","household_id","task_id","depends_on_task_id","lag_days","deleted_at"],"tasks":["id","household_id","project_id","space_id","contact_id","title","type","status","in_inbox","assignee_user_id","assignee_both","start_date","end_date","start_time","end_time","due_date","is_milestone","time_estimate","cost_estimate","cost_actual","booking_date","reference_no","tools","waiting_on","notes","sort","completed_at","deleted_at"]};
 
 /* Sync order respects foreign keys (parents first). */
 const SYNC_TABLES = ['assets','spaces','space_openings','categories','tags','contacts','projects','project_spaces','project_tags',
@@ -479,13 +505,19 @@ const S = {
 for (const t of SYNC_TABLES) S.rows[t] = new Map();
 const LOCAL_USER = '00000000-0000-4000-8000-00000000000a';
 
-const persistRow = debounce(async () => {
-  const batch = persistQueue.splice(0);
-  if (!batch.length) return;
-  await IDB.tx('rows', 'readwrite', s => { for (const [t, r] of batch) s.put(r, t + '/' + r.id); });
-}, 60);
 const persistQueue = [];
-const persistOutbox = debounce(() => IDB.put('meta', 'outbox', S.outbox), 60);
+async function persistNow() {
+  clearTimeout(persistRow.t); clearTimeout(persistOutbox.t);
+  const batch = persistQueue.splice(0);
+  const jobs = [IDB.put('meta', 'outbox', S.outbox)];
+  if (batch.length) jobs.push(IDB.tx('rows', 'readwrite', s => { for (const [t, r] of batch) s.put(r, t + '/' + r.id); }));
+  try { await Promise.all(jobs); } catch (e) { console.warn('Local save failed', e); }
+}
+function persistRow() { clearTimeout(persistRow.t); persistRow.t = setTimeout(persistNow, 60); }
+function persistOutbox() { clearTimeout(persistOutbox.t); persistOutbox.t = setTimeout(persistNow, 60); }
+// Save straight away when the app is hidden or closed, so a quick swipe-away loses nothing.
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') persistNow(); });
+window.addEventListener('pagehide', persistNow);
 const saveMeta = (k, v) => { S.meta[k] = v; return IDB.put('meta', k, v); };
 
 const listeners = new Set();
@@ -531,10 +563,11 @@ function pick(t, row) { const cols = COLS[t]; if (!cols) return { ...row }; cons
 
 function enqueue(op) {
   if (S.mode !== 'cloud') return;
-  // Merge into a pending op for the same row so we send fewer, smaller requests.
-  if (op.kind !== 'upload') {
-    const ex = S.outbox.find(o => o.table === op.table && o.id === op.id && o.kind !== 'upload');
-    if (ex) { Object.assign(ex.data, op.data); persistOutbox(); scheduleFlush(); return; }
+  // Fold into the previous change only if it is the last one queued and for the same row.
+  // Folding into an earlier change would send it ahead of records it may depend on.
+  const last = S.outbox[S.outbox.length - 1];
+  if (op.kind !== 'upload' && last && last.kind !== 'upload' && last.table === op.table && last.id === op.id && !last.sending) {
+    Object.assign(last.data, op.data); persistOutbox(); scheduleFlush(); return;
   }
   op.seq = ++S.seq; S.outbox.push(op); persistOutbox(); scheduleFlush();
 }
@@ -634,24 +667,38 @@ async function wipeLocal() {
 function mergeRemote(t, row) {
   if (!S.rows[t] || row.household_id !== S.household.id) return;
   let merged = row;
-  const pending = S.outbox.find(o => o.table === t && o.id === row.id && o.kind !== 'upload');
-  if (pending) merged = { ...row, ...pending.data };
+  for (const o of S.outbox) if (o.table === t && o.id === row.id && o.kind !== 'upload') merged = { ...merged, ...o.data };
   S.rows[t].set(row.id, merged); persistQueue.push([t, merged]); persistRow();
 }
-async function pullAll() {
-  const cur = S.meta.cursors || {};
-  for (const t of SYNC_TABLES) {
-    let since = cur[t] || '1970-01-01T00:00:00Z';
-    const sinceQ = new Date(new Date(since).getTime() - 5000).toISOString();
-    let from = 0; const page = 1000; let maxSeen = since;
+let pulling = null;
+function pullAll() { if (!pulling) pulling = doPull().finally(() => { pulling = null; }); return pulling; }
+const sinceOf = iso => new Date(new Date(iso || '1970-01-01T00:00:00Z').getTime() - 5000).toISOString(); // 5 s overlap
+async function doPull() {
+  const cur = { ...(S.meta.cursors || {}) };
+  if (S.meta.rpcPull !== false) {
+    // One request for every table (needs migration 0002). Falls back to one request per table.
+    const LIMIT = 1000;
+    for (let round = 0; round < 50; round++) {
+      const since = {}; for (const t of SYNC_TABLES) since[t] = sinceOf(cur[t]);
+      const { data, error } = await S.sb.rpc('changes_since', { p_household: S.household.id, p_since: since, p_limit: LIMIT });
+      if (error) { if (error.code === 'PGRST202' || /changes_since/.test(error.message || '')) { S.meta.rpcPull = false; break; } throw error; }
+      let more = false;
+      for (const t of SYNC_TABLES) { const rows = (data && data[t]) || []; for (const r of rows) { mergeRemote(t, r); if (!cur[t] || r.updated_at > cur[t]) cur[t] = r.updated_at; } if (rows.length >= LIMIT) more = true; }
+      if (!more) { await saveMeta('cursors', cur); return; }
+    }
+    if (S.meta.rpcPull !== false) { await saveMeta('cursors', cur); return; }
+  }
+  // Fallback: one request per table, a few at a time.
+  const pullTable = async t => {
+    const sinceQ = sinceOf(cur[t]); let from = 0; const page = 1000;
     for (;;) {
       const { data, error } = await S.sb.from(t).select('*').eq('household_id', S.household.id).gt('updated_at', sinceQ).order('updated_at', { ascending: true }).range(from, from + page - 1);
       if (error) throw error;
-      for (const r of data) { mergeRemote(t, r); if (r.updated_at > maxSeen) maxSeen = r.updated_at; }
+      for (const r of data) { mergeRemote(t, r); if (!cur[t] || r.updated_at > cur[t]) cur[t] = r.updated_at; }
       if (data.length < page) break; from += page;
     }
-    cur[t] = maxSeen;
-  }
+  };
+  for (let i = 0; i < SYNC_TABLES.length; i += 6) await Promise.all(SYNC_TABLES.slice(i, i + 6).map(pullTable));
   await saveMeta('cursors', cur);
 }
 
@@ -659,34 +706,119 @@ async function pullAll() {
 let flushTimer = null;
 function scheduleFlush(ms = 400) { if (S.mode !== 'cloud') return; clearTimeout(flushTimer); flushTimer = setTimeout(flush, ms); }
 let flushing = false, backoff = 2000;
+/* How to treat a server error:
+   'auth'  - login expired: refresh it and retry (never discard)
+   'retry' - network or server hiccup: back off and retry
+   'dupe'  - same unique name/key already exists (e.g. both phones made tag "weekend"): merge into it
+   'fk'    - points at a record the server doesn't have yet: retry later in the queue
+   'bad'   - the server will never accept it: set aside for you to retry or discard */
+function classify(err, status) {
+  const code = String(err.code || ''); const msg = String(err.message || err.error || '');
+  const st = Number(status || err.status || err.statusCode || 0);
+  if (st === 401 || /^PGRST30/.test(code) || /jwt|token.*expired|not authenticated/i.test(msg)) return 'auth';
+  if (code === '23505') return 'dupe';
+  if (code === '23503') return 'fk';
+  if (!st || st >= 500 || st === 408 || st === 429 || /^PGRST0/.test(code) || /fetch|network|timeout|load failed/i.test(msg)) return 'retry';
+  return 'bad';
+}
+const UNIQUE_KEYS = { tags: ['name'], categories: ['name'], settings: ['key'], project_spaces: ['project_id', 'space_id'], project_tags: ['project_id', 'tag_id'],
+  task_dependencies: ['task_id', 'depends_on_task_id'], item_alternatives: ['item_id', 'alt_item_id'], reactions: ['target_type', 'target_id', 'user_id'], decision_votes: ['decision_id', 'user_id'] };
+const FK_TARGETS = { tag_id: 'tags', category_id: 'categories' };
+async function refreshAuth() {
+  const { data, error } = await S.sb.auth.refreshSession();
+  if (error || !data || !data.session) { S.authLost = true; notifySync(); notify(); throw new Error('Signed out: please sign in again'); }
+}
+/* The server already has a row with the same unique key. Point everything at the server's row and drop ours. */
+async function mergeDuplicate(op) {
+  const keys = UNIQUE_KEYS[op.table]; const row = S.rows[op.table].get(op.id) || op.data;
+  if (!keys) return false;
+  let q = S.sb.from(op.table).select('*').eq('household_id', S.household.id);
+  for (const k of keys) q = q.eq(k, row[k]);
+  const { data, error } = await q.limit(1);
+  if (error || !data || !data.length) return false;
+  const srv = data[0]; const oldId = op.id;
+  S.rows[op.table].delete(oldId); IDB.del('rows', op.table + '/' + oldId);
+  mergeRemote(op.table, srv);
+  // re-point references in local rows and queued changes (e.g. project_tags.tag_id)
+  const col = Object.keys(FK_TARGETS).find(c => FK_TARGETS[c] === op.table);
+  if (col) {
+    for (const t of SYNC_TABLES) for (const r of S.rows[t].values()) if (r[col] === oldId) { r[col] = srv.id; persistQueue.push([t, r]); }
+    for (const o of S.outbox) if (o.data && o.data[col] === oldId) o.data[col] = srv.id;
+    persistRow();
+  }
+  // apply our other changes on top of the server's row
+  const patch = { ...op.data }; delete patch.id; delete patch.household_id; for (const k of keys) delete patch[k];
+  if (Object.keys(patch).length && op.kind === 'upsert') { S.outbox.push({ seq: ++S.seq, kind: 'update', table: op.table, id: srv.id, data: patch }); }
+  return true;
+}
+function setAside(op, err) {
+  const list = S.meta.attention || [];
+  list.push({ at: nowIso(), op, message: (err && (err.message || err.error)) || String(err) });
+  saveMeta('attention', list); logSyncError(op, err); notify();
+}
+async function sendOne(op) {
+  if (op.kind === 'upsert') return S.sb.from(op.table).upsert([op.data], { onConflict: 'id' });
+  if (op.kind === 'update') return S.sb.from(op.table).update(op.data).eq('id', op.id);
+  if (op.kind === 'upload') {
+    const blob = await IDB.get('blobs', op.key); if (!blob) return { error: null };
+    const r = await S.sb.storage.from('house').upload(op.path, blob, { upsert: true, contentType: blob.type });
+    if (r.error && /exists/i.test(r.error.message || '')) return { error: null };
+    return r;
+  }
+  return { error: null };
+}
+/* Deal with one failed change. Returns true if the queue can carry on. */
+async function handleFailure(op, error, status) {
+  const kind = classify(error, status);
+  if (kind === 'auth') { await refreshAuth(); return true; } // retry the same change with a fresh login
+  if (kind === 'retry') throw error;
+  S.outbox.splice(S.outbox.indexOf(op), 1);
+  if (kind === 'dupe' && await mergeDuplicate(op)) return true;
+  if (kind === 'fk' && (op.tries || 0) < 3) { op.tries = (op.tries || 0) + 1; S.outbox.push(op); return true; }
+  setAside(op, error); return true;
+}
 async function flush() {
-  if (flushing || S.mode !== 'cloud' || !S.online || !S.sb) return;
+  if (flushing || S.mode !== 'cloud' || !S.online || !S.sb || S.authLost) return;
   flushing = true; S.syncing = true; notifySync();
   try {
-    while (S.outbox.length) {
+    let guard = 0;
+    while (S.outbox.length && guard++ < 5000) {
       const op = S.outbox[0];
       if (op.kind === 'upsert') {
-        // batch consecutive upserts of the same table
+        // send runs of new records for the same table together
         const batch = [op]; for (let i = 1; i < S.outbox.length && batch.length < 200; i++) { const o = S.outbox[i]; if (o.kind === 'upsert' && o.table === op.table) batch.push(o); else break; }
-        const { error } = await S.sb.from(op.table).upsert(batch.map(o => o.data), { onConflict: 'id' });
-        if (error) { if (isFatal(error)) { logSyncError(op, error); S.outbox.shift(); } else throw error; } else S.outbox.splice(0, batch.length);
-      } else if (op.kind === 'update') {
-        const { error } = await S.sb.from(op.table).update(op.data).eq('id', op.id);
-        if (error) { if (isFatal(error)) { logSyncError(op, error); S.outbox.shift(); } else throw error; } else S.outbox.shift();
-      } else if (op.kind === 'upload') {
-        const blob = await IDB.get('blobs', op.key);
-        if (blob) { const { error } = await S.sb.storage.from('house').upload(op.path, blob, { upsert: true, contentType: blob.type }); if (error && !/exists/i.test(error.message)) { if (isFatal(error)) { logSyncError(op, error); } else throw error; } }
-        S.outbox.shift();
+        batch.forEach(o => o.sending = true);
+        const { error, status } = await S.sb.from(op.table).upsert(batch.map(o => o.data), { onConflict: 'id' });
+        batch.forEach(o => delete o.sending);
+        if (!error) { S.outbox.splice(0, batch.length); }
+        else if (batch.length > 1 && classify(error, status) !== 'auth' && classify(error, status) !== 'retry') {
+          // one bad record: send them one at a time so only that one is set aside
+          for (const o of batch) { o.sending = true; const r = await sendOne(o); delete o.sending; if (r.error) await handleFailure(o, r.error, r.status); else S.outbox.splice(S.outbox.indexOf(o), 1); }
+        } else await handleFailure(op, error, status);
+      } else {
+        op.sending = true; const r = await sendOne(op); delete op.sending;
+        if (r.error) await handleFailure(op, r.error, r.status); else S.outbox.splice(S.outbox.indexOf(op), 1);
       }
       persistOutbox(); notifySync();
     }
     backoff = 2000; S.syncError = '';
   } catch (e) {
-    S.syncError = e.message || String(e); setTimeout(flush, backoff); backoff = Math.min(backoff * 2, 60000);
+    S.outbox.forEach(o => delete o.sending);
+    S.syncError = e.message || String(e); if (!S.authLost) { clearTimeout(flush.retry); flush.retry = setTimeout(flush, backoff); backoff = Math.min(backoff * 2, 60000); }
   } finally { flushing = false; S.syncing = false; notifySync(); }
 }
-function isFatal(err) { const c = String(err.code || err.statusCode || ''); return /^(22|23|42)/.test(c) || ['400', '403', '404', '409', '413', '415', 'PGRST'].some(x => c.startsWith(x)); }
-function logSyncError(op, err) { const l = S.meta.syncErrors || []; l.unshift({ at: nowIso(), table: op.table, kind: op.kind, message: err.message || String(err) }); saveMeta('syncErrors', l.slice(0, 20)); console.warn('Sync dropped op', op, err); }
+/* "Needs attention": changes the server refused. Retry puts them back in the queue; Discard restores the server's version. */
+async function retryAttention(i) { const list = S.meta.attention || []; const [it] = list.splice(i, 1); saveMeta('attention', list); if (it) { it.op.seq = ++S.seq; delete it.op.tries; S.outbox.push(it.op); persistOutbox(); scheduleFlush(50); } notify(); }
+async function discardAttention(i) {
+  const list = S.meta.attention || []; const [it] = list.splice(i, 1); saveMeta('attention', list); if (!it) return;
+  const { table, id, kind } = it.op;
+  if (kind !== 'upload' && S.rows[table]) {
+    const { data } = await S.sb.from(table).select('*').eq('id', id).limit(1);
+    if (data && data.length) mergeRemote(table, data[0]); else { S.rows[table].delete(id); IDB.del('rows', table + '/' + id); }
+  }
+  notify();
+}
+function logSyncError(op, err) { const l = S.meta.syncErrors || []; l.unshift({ at: nowIso(), table: op.table, kind: op.kind, message: (err && (err.message || err.error)) || String(err) }); saveMeta('syncErrors', l.slice(0, 20)); console.warn('Sync set aside a change', op, err); }
 async function syncNow() {
   if (S.mode !== 'cloud' || !S.online) return;
   try { await flush(); await pullAll(); S.syncError = ''; notify(); } catch (e) { S.syncError = e.message || String(e); }
@@ -709,6 +841,7 @@ const syncListeners = new Set();
 function notifySync() { syncListeners.forEach(f => f()); }
 function syncState() {
   if (S.mode !== 'cloud') return { cls: 'off', text: 'This device only' };
+  if (S.authLost) return { cls: 'wait', text: 'Sign in again' };
   if (!S.online) return { cls: 'off', text: S.outbox.length ? `Offline · ${S.outbox.length} waiting` : 'Offline' };
   if (S.outbox.length) return { cls: 'wait', text: `${S.outbox.length} to sync` };
   if (S.syncError) return { cls: 'wait', text: 'Sync retrying' };
@@ -717,6 +850,8 @@ function syncState() {
 window.addEventListener('online', () => { S.online = true; notifySync(); if (S.mode === 'cloud' && (!S.sb || !rtChannel) && typeof reconnect === 'function') reconnect(); else syncNow(); });
 window.addEventListener('offline', () => { S.online = false; notifySync(); });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') syncNow(); });
+// Safety net if the live connection drops quietly (e.g. a laptop left open all day).
+setInterval(() => { if (document.visibilityState === 'visible' && S.mode === 'cloud' && S.online && !S.outbox.length) pullAll().then(notify).catch(() => { }); }, 60000);
 
 /* ---------------- Images ---------------- */
 const blobUrls = new Map();
@@ -763,12 +898,41 @@ async function assetUrl(assetId, thumb) {
   const path = thumb && a.thumb_path ? a.thumb_path : a.storage_path;
   if (blobUrls.has(path)) return blobUrls.get(path);
   let blob = await IDB.get('blobs', path);
-  if (!blob && S.mode === 'cloud' && S.online) {
-    const { data, error } = await S.sb.storage.from('house').createSignedUrl(path, 3600 * 24 * 7);
-    if (!error && data) { try { const r = await fetch(data.signedUrl); if (r.ok) { blob = await r.blob(); await IDB.put('blobs', path, blob); } } catch { /* offline */ } }
+  if (!blob && S.mode === 'cloud' && S.online && S.sb) {
+    const signed = await signedUrl(path);
+    if (signed) { try { const r = await fetch(signed); if (r.ok) { blob = await r.blob(); await IDB.put('blobs', path, blob); noteDownloaded(path); } } catch { /* offline */ } }
   }
   if (!blob) return null;
   const u = URL.createObjectURL(blob); blobUrls.set(path, u); return u;
+}
+/* Ask for photo links in one request per screen rather than one per photo. */
+const signQueue = new Map(); let signTimer = null;
+function signedUrl(path) {
+  return new Promise(res => { signQueue.set(path, (signQueue.get(path) || []).concat(res)); clearTimeout(signTimer); signTimer = setTimeout(flushSign, 25); });
+}
+async function flushSign() {
+  const batch = new Map(signQueue); signQueue.clear(); const paths = [...batch.keys()];
+  for (let i = 0; i < paths.length; i += 100) {
+    const part = paths.slice(i, i + 100); let out = [];
+    try { const { data } = await S.sb.storage.from('house').createSignedUrls(part, 3600 * 24 * 7); out = data || []; } catch { /* offline */ }
+    for (const p of part) { const hit = out.find(x => x.path === p && x.signedUrl); batch.get(p).forEach(r => r(hit ? hit.signedUrl : null)); }
+  }
+}
+/* Keep at most ~400 downloaded photos per phone; your own uploads are never evicted. */
+function noteDownloaded(path) {
+  const lru = S.meta.blobLru || {}; lru[path] = Date.now(); const keys = Object.keys(lru);
+  if (keys.length > 400) { keys.sort((a, b) => lru[a] - lru[b]).slice(0, keys.length - 400).forEach(k => { delete lru[k]; IDB.del('blobs', k); const u = blobUrls.get(k); if (u) { URL.revokeObjectURL(u); blobUrls.delete(k); } }); }
+  S.meta.blobLru = lru; clearTimeout(noteDownloaded.t); noteDownloaded.t = setTimeout(() => saveMeta('blobLru', S.meta.blobLru), 1000);
+}
+/* Documents (PDFs, receipts) are stored as they are, not resized. */
+async function addFile(file) {
+  if (/^image\//.test(file.type) && !/pdf/.test(file.type)) return addImage(file);
+  if (file.size > 5 * 1024 * 1024) throw new Error('Files must be under 5 MB');
+  const id = uid(); const ext = (file.name.split('.').pop() || 'bin').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 5) || 'bin';
+  const path = `${S.household.id}/${id}.${ext}`;
+  await IDB.put('blobs', path, file);
+  enqueue({ kind: 'upload', key: path, path, table: 'assets', id });
+  return db.insert('assets', { id, storage_path: path, mime: file.type || 'application/octet-stream', bytes: file.size });
 }
 function hydrateImages(root = document) {
   $$('img[data-asset]', root).forEach(async im => {
@@ -856,25 +1020,45 @@ function setTaskStatus(t, status) {
   if (t.project_id) {
     const p = db.get('projects', t.project_id);
     if (p && status !== 'todo' && ['idea', 'planning', 'ready'].includes(p.status)) db.update('projects', p.id, { status: 'in_progress', started_at: p.started_at || nowIso() });
+    // Last task ticked off: offer to finish the project.
+    if (p && status === 'done' && !['done', 'archived'].includes(p.status) && projectTasks(p.id).every(x => x.status === 'done') && typeof toast === 'function')
+      setTimeout(() => toast('All tasks done', null, { label: 'Mark project done', fn: () => { db.update('projects', p.id, { status: 'done', completed_at: nowIso() }); logActivity('finished', 'project', p.id, `Finished "${p.title}"`); } }), 50);
   }
 }
+/* When every item on a buy task has been bought, close the task. */
+function closeBuyTaskIfDone(taskId) {
+  const t = taskId && db.get('tasks', taskId); if (!t || t.status === 'done' || t.type !== 'buy') return false;
+  const items = db.all('items', i => i.task_id === t.id && i.status !== 'returned');
+  if (!items.length || !items.every(i => ['delivered', 'installed'].includes(i.status))) return false;
+  setTaskStatus(t, 'done'); return t;
+}
+/* Shift every task that (directly or indirectly) waits on this one by n days. */
+function dependentsOf(tid) { const out = new Set(); const walk = id => db.all('task_dependencies', d => d.depends_on_task_id === id).forEach(d => { if (!out.has(d.task_id)) { out.add(d.task_id); walk(d.task_id); } }); walk(tid); return [...out].map(id => db.get('tasks', id)).filter(Boolean); }
+function shiftTasks(tasks, n) { for (const t of tasks) if (t.start_date || t.end_date) db.update('tasks', t.id, { start_date: t.start_date ? addDays(t.start_date, n) : null, end_date: t.end_date ? addDays(t.end_date, n) : null }); }
 function logActivity(verb, type, id, summary) { db.insert('activity', { verb, target_type: type, target_id: id, summary }); }
 
 /* NSW prompts and safety */
-const SPECIALIST_RE = /\b(electric\w*|sparky|wiring|power ?point|gpo|downlight\w*|light switch|plumb\w*|drain\w*|gas\w*|hot water|air ?con\w*|aircon|split system|refrigerat\w*)\b/i;
+const SPECIALIST_RE = /\b(electric(al|ian|ians)?|sparky|wiring|rewir(e|ing)|power ?points?|gpos?|downlights?|light switch(es)?|switchboard|plumb(er|ers|ing)?|drain(s|age|er)?|gas ?fitt(er|ing)|gas (line|heater|cooktop|bayonet|hot water)|hot water (system|unit)|air ?con(ditioner|ditioning)?|aircon|split system|refrigeration)\b/i;
+const LEAD_RE = /\b(sand(ing|s)?|strip(ping|s)?|scrap(e|ing)|heat gun|burn(ing)? off)\b/i;
 const ASBESTOS_RE = /\b(remov\w*|rip\w*|demo\w*|cut\w*|sand\w*|drill\w*)\b.*\b(skirting|wall|walls|eave\w*|ceiling|floor\w*|tile\w*|lino|vinyl|fibro|sheet\w*)\b|\b(fibro)\b/i;
 function nswPrompts(t) {
   const rules = setting('nsw_rules', DEFAULT_SETTINGS().nsw_rules); const out = [];
-  const val = Number(t.cost_estimate || t.cost_actual || 0);
-  if (t.type === 'trade' || SPECIALIST_RE.test(t.title)) {
-    if (SPECIALIST_RE.test(t.title)) out.push('Licensed trade only: electrical, plumbing, gas and air conditioning work needs a NSW licence at any value. When it\'s done, ask for the compliance certificate.');
+  const val = Number(t.cost_estimate || t.cost_actual || acceptedQuote(t.id)?.amount_inc_gst || 0);
+  const hands = t.type === 'diy' || t.type === 'trade'; // not for buying things or admin
+  if (hands && SPECIALIST_RE.test(t.title)) out.push('Licensed trade only: electrical, plumbing, gas and air conditioning work needs a NSW licence at any value. When it\'s done, ask for the compliance certificate and file it under Files.');
+  if (t.type === 'trade') {
     if (val > rules.licence_threshold_inc_gst) out.push(`Over ${money(rules.licence_threshold_inc_gst)}: the contractor must be licensed and you need a written contract.`);
     if (val > rules.hbc_insurance_threshold) out.push(`Over ${money(rules.hbc_insurance_threshold)}: ask for the Home Building Compensation (HBC) insurance certificate before paying a deposit.`);
-    if (t.type === 'trade') out.push(`Deposit cap: no more than ${rules.max_deposit_pct}% for home building work. <a href="https://www.service.nsw.gov.au/transaction/check-a-builder-or-tradesperson-licence" target="_blank" rel="noopener">Check their licence</a>.`);
+    out.push(`Deposit cap: no more than ${rules.max_deposit_pct}% for home building work. <a href="${LICENCE_CHECK_URL}" target="_blank" rel="noopener">Check their licence</a>.`);
   }
-  if (S.household && S.household.year_built && S.household.year_built < 1990 && ASBESTOS_RE.test(t.title)) out.push('This house was built before 1990. Get it tested for asbestos before removing or cutting into walls, skirting, eaves, ceilings or old floor coverings.');
+  const yb = S.household && S.household.year_built;
+  if (hands && yb && yb < 1990 && ASBESTOS_RE.test(t.title)) out.push('This house was built before 1990. Get it tested for asbestos before removing or cutting into walls, skirting, eaves, ceilings or old floor coverings.');
+  if (hands && yb && yb < 1970 && LEAD_RE.test(t.title)) out.push('Paint from before 1970 can contain lead. Test it before sanding or stripping (test kits are sold at hardware stores), and avoid dry sanding, power sanders and heat guns on old paint.');
   return out;
 }
+
+const LICENCE_CHECK_URL = 'https://www.service.nsw.gov.au/transaction/check-a-builder-or-tradesperson-licence';
+const acceptedQuote = tid => db.find('quotes', q => q.task_id === tid && q.status === 'accepted');
 
 /* calendar entries (mirror of the calendar_entries view) */
 function calendarEntries(from, to) {
@@ -933,7 +1117,7 @@ const TEMPLATES = {
       ['Tape edges', 'diy', '1h'], ['Prime patched areas (if needed)', 'diy', '1h'], ['Cut in and first coat', 'diy', 'half_day'], ['Second coat', 'diy', 'half_day', 0], ['Remove tape and touch up', 'diy', '1h'],
       ['Record the paint in the house passport', 'admin', '15m'],
     ],
-    buy: ['Buy paint and supplies', ['Paint', 'Roller, tray and covers', 'Brushes (cutting in)', 'Drop sheets', "Painter's tape", 'Filler', 'Sandpaper / sanding block', 'Sugar soap']],
+    buy: ['Buy paint and supplies', ['Paint', 'Roller, tray and covers', 'Brushes (cutting in)', 'Drop sheets', "Painter's tape", 'Filler', 'Sandpaper / sanding block', 'Sugar soap']], needsBuy: ['Patch and fill', 'Cut in and first coat'],
     measure: [['Ceiling height', 'height', 'Room']],
   },
   skirting: {
@@ -942,7 +1126,7 @@ const TEMPLATES = {
       ['Measure every wall and door opening', 'diy', '15m'], ['Work out lengths and cut list', 'admin', '15m'], ['Remove old skirting', 'diy', 'half_day'], ['Check walls and floor, fix gaps', 'diy', '1h'],
       ['Cut and fit new skirting', 'diy', 'full_day'], ['Nail, glue and fill', 'diy', '1h'], ['Caulk top edge', 'diy', '1h', 0], ['Paint skirting', 'diy', 'half_day', 1, 'Caulk and filler to cure'],
     ],
-    buy: ['Buy skirting and supplies', ['Skirting boards', 'Construction adhesive', 'Brad nails', 'Gap filler / caulk', 'Wood filler', 'Primer undercoat']],
+    buy: ['Buy skirting and supplies', ['Skirting boards', 'Construction adhesive', 'Brad nails', 'Gap filler / caulk', 'Wood filler', 'Primer undercoat']], needsBuy: ['Cut and fit new skirting'],
     measure: [['Wall 1', 'length', 'Skirting cut list'], ['Wall 2', 'length', 'Skirting cut list'], ['Wall 3', 'length', 'Skirting cut list'], ['Wall 4', 'length', 'Skirting cut list'], ['Door opening 1', 'width', 'Skirting cut list']],
   },
   trade: {
@@ -959,24 +1143,103 @@ const TEMPLATES = {
     measure: [['Space width', 'width', 'Will it fit'], ['Space depth', 'depth', 'Will it fit'], ['Space height', 'height', 'Will it fit']],
   },
 };
-function applyTemplate(key, p, spaceId) {
+function applyTemplate(key, p, spaceId, o = {}) {
   const tpl = TEMPLATES[key]; if (!tpl) return;
-  let prev = null, sort = 0;
-  for (const [title, type, est, lag, lagNote, checklist] of tpl.tasks) {
-    const t = db.insert('tasks', { project_id: p.id, space_id: spaceId || null, title, type, status: 'todo', time_estimate: est, sort: sort++ });
-    if (prev && lag !== undefined && lag !== null) db.insert('task_dependencies', { task_id: t.id, depends_on_task_id: prev.id, lag_days: lag || 0 });
-    else if (prev && key !== 'trade') db.insert('task_dependencies', { task_id: t.id, depends_on_task_id: prev.id, lag_days: 0 });
-    else if (prev && key === 'trade') db.insert('task_dependencies', { task_id: t.id, depends_on_task_id: prev.id, lag_days: 0 });
-    (checklist || []).forEach((b, i) => db.insert('checklist_items', { task_id: t.id, body: b, sort: i }));
-    if (lagNote) db.update('tasks', t.id, { notes: lagNote + '.' });
-    prev = t;
-  }
+  let prev = null, sort = 1; let buyTask = null;
   if (tpl.buy) {
     const [title, items] = tpl.buy;
-    const bt = db.insert('tasks', { project_id: p.id, space_id: spaceId || null, title, type: 'buy', status: 'todo', time_estimate: '1h', sort: -1 });
-    items.forEach((name, i) => db.insert('items', { project_id: p.id, task_id: bt.id, name, qty: 1, status: 'considering', sort: i, store: 'Bunnings' }));
+    buyTask = db.insert('tasks', { project_id: p.id, space_id: spaceId || null, title, type: 'buy', status: 'todo', time_estimate: '1h', sort: 0 });
+    // Supplies go straight onto the Shop list.
+    items.forEach((name, i) => { if (name === 'Paint' && o.finishId) return; db.insert('items', { project_id: p.id, task_id: buyTask.id, name, qty: 1, status: 'decided', sort: i, store: 'Bunnings' }); });
   }
-  (tpl.measure || []).forEach(([label, kind, group], i) => db.insert('measurements', { project_id: p.id, space_id: spaceId || null, label, kind, group_name: group, unit: 'mm', qty: 1, sort: i }));
+  for (const [title, type, est, lag, lagNote, checklist] of tpl.tasks) {
+    const t = db.insert('tasks', { project_id: p.id, space_id: spaceId || null, title, type, status: 'todo', time_estimate: est, sort: sort++ });
+    if (prev) db.insert('task_dependencies', { task_id: t.id, depends_on_task_id: prev.id, lag_days: lag || 0 });
+    (checklist || []).forEach((b, i) => db.insert('checklist_items', { task_id: t.id, body: b, sort: i }));
+    if (lagNote) db.update('tasks', t.id, { notes: lagNote + '.' });
+    // The real work can't start until the supplies are bought.
+    if (buyTask && tpl.needsBuy && tpl.needsBuy.some(x => title.startsWith(x))) db.insert('task_dependencies', { task_id: t.id, depends_on_task_id: buyTask.id, lag_days: 0 });
+    prev = t;
+  }
+  const space = spaceId && db.get('spaces', spaceId);
+  (tpl.measure || []).forEach(([label, kind, group], i) => {
+    if (label === 'Ceiling height' && space && space.height_m) return; // already known from the room
+    db.insert('measurements', { project_id: p.id, space_id: spaceId || null, label, kind, group_name: group, unit: 'mm', qty: 1, sort: i });
+  });
+  // Paint template: create the paint job so litres and tins are worked out straight away.
+  if (key === 'paint' && o.finishId) {
+    const pd = setting('paint_defaults', DEFAULT_SETTINGS().paint_defaults);
+    const j = db.insert('paint_jobs', { finish_id: o.finishId, project_id: p.id, space_id: spaceId || null, surface: 'walls', coats: pd.coats || 2, coverage_m2_per_l: pd.coverage_m2_per_l || 14, status: 'planned', area_m2: wallArea(space) });
+    if (j.area_m2) addTinsToShop(j, buyTask && buyTask.id);
+  }
+}
+/* Put the tins for a paint job on the Shop list (updates rather than duplicates). */
+function addTinsToShop(j, taskId) {
+  const f = db.get('finishes', j.finish_id); if (!f) return 0; const pd = setting('paint_defaults', DEFAULT_SETTINGS().paint_defaults);
+  const left = Number(f.leftover_l) || 0; const need = Math.max(0, (litresNeeded(j) || 0) - left);
+  const combo = tinCombo(need, pd.tin_sizes_l); const sp = j.space_id && db.get('spaces', j.space_id);
+  db.all('items', i => i.finish_id === f.id && i.project_id === j.project_id && i.status === 'decided' && /\d L$/.test(i.name)).forEach(i => db.remove('items', i.id));
+  const store = (f.supplier_text && setting('stores', []).find(s => f.supplier_text.toLowerCase().includes(s.toLowerCase()))) || 'Bunnings';
+  const bt = taskId || (db.find('tasks', t => t.project_id === j.project_id && t.type === 'buy' && t.status !== 'done') || {}).id || null;
+  for (const c of combo) db.insert('items', { project_id: j.project_id || null, task_id: bt, name: `${[f.brand, f.product_range].filter(Boolean).join(' ')} ${f.name}${f.sheen ? ' ' + lbl(SHEENS, f.sheen) : ''} ${fmtN(c.size, 1)} L`.trim(), qty: c.n, unit: 'tin', status: 'decided', finish_id: f.id, store, notes: sp ? `For ${sp.name} ${lbl(SURFACES, j.surface).toLowerCase()}` : null });
+  db.update('paint_jobs', j.id, { tins: tinText(combo) || (left ? `Use ${fmtN(left, 1)} L left over` : null) });
+  return combo.length;
+}
+
+/* ---------- Plan dates ----------
+   Lays out a project's unfinished tasks from a start date, in dependency order,
+   respecting drying gaps (lag days), time estimates and which days you work. */
+function planDates(pid, o) {
+  const start = o.start || today(); const cap = Math.max(1, Number(o.hours) || 6); const mode = o.mode || 'weekends';
+  const work = d => { const w = pdate(d).getDay(); return mode === 'any' ? true : mode === 'weekdays' ? w >= 1 && w <= 5 : w === 0 || w === 6; };
+  const all = projectTasks(pid); const open = all.filter(t => t.status !== 'done' && !t.is_milestone);
+  const fixed = new Map(); if (o.keep) open.filter(t => t.start_date).forEach(t => fixed.set(t.id, { start: t.start_date, end: t.end_date || t.start_date }));
+  const ids = new Set(open.map(t => t.id)); const preds = new Map(open.map(t => [t.id, []]));
+  for (const d of db.all('task_dependencies', d => ids.has(d.task_id))) if (ids.has(d.depends_on_task_id)) preds.get(d.task_id).push(d);
+  // topological order, falling back to sort order for anything circular
+  const order = []; const seen = new Set(); const visiting = new Set();
+  const visit = t => { if (seen.has(t.id) || visiting.has(t.id)) return; visiting.add(t.id); for (const d of preds.get(t.id)) visit(db.get('tasks', d.depends_on_task_id)); visiting.delete(t.id); seen.add(t.id); order.push(t); };
+  open.sort(by(t => (t.type === 'buy' ? 0 : 1) * 1e6 + (t.sort || 0))).forEach(visit);
+  const used = new Map(); const res = new Map(fixed);
+  for (const [, v] of fixed) used.set(v.start, (used.get(v.start) || 0) + cap / 2);
+  for (const t of order) {
+    if (res.has(t.id)) continue;
+    let earliest = start;
+    for (const d of preds.get(t.id)) { const p = res.get(d.depends_on_task_id); if (p) { const e = addDays(p.end, d.lag_days || 0); if (e > earliest) earliest = e; } }
+    let hours = t.time_estimate === 'multi_day' ? cap * 2 : (TIME_HOURS[t.time_estimate] || 1);
+    let d = earliest; let guard = 0;
+    while ((!work(d) || (used.get(d) || 0) >= cap) && guard++ < 800) d = addDays(d, 1);
+    const s = d; let end = d;
+    while (hours > 0 && guard++ < 1600) {
+      if (work(d)) { const free = cap - (used.get(d) || 0); if (free > 0) { const take = Math.min(free, hours); used.set(d, (used.get(d) || 0) + take); hours -= take; end = d; } }
+      if (hours > 0) d = addDays(d, 1);
+    }
+    res.set(t.id, { start: s, end });
+  }
+  const plan = open.map(t => ({ t, ...(res.get(t.id) || {}) })).filter(x => x.start).sort(by(x => x.start + String(x.t.sort || 0).padStart(5, '0')));
+  const ends = plan.map(x => x.end).sort();
+  return { plan, start: plan.length ? plan[0].start : null, end: ends.length ? ends[ends.length - 1] : null };
+}
+
+/* Measurements: accept "4.2m", "4200 mm", "420cm", "3.5 m2". */
+function parseMeasure(v) {
+  const m = String(v || '').trim().replace(/,/g, '').match(/^(-?\d*\.?\d+)\s*(mm|cm|m2|m²|sqm|m)?$/i);
+  if (!m) return null; let unit = (m[2] || '').toLowerCase(); if (unit === 'm²' || unit === 'sqm') unit = 'm2';
+  return { value: Number(m[1]), unit: unit || null };
+}
+
+/* "Since you last looked": what the other person has done. */
+function sinceSummary(sinceIso) {
+  if (!sinceIso) return null;
+  const acts = db.all('activity', a => a.created_by !== S.user.id && a.created_at > sinceIso).sort(by('created_at', -1));
+  if (!acts.length) return null;
+  const n = v => acts.filter(a => a.verb === v).length; const parts = [];
+  const add = (c, one, many) => { if (c) parts.push(c === 1 ? one : many.replace('#', c)); };
+  add(n('completed'), 'ticked off a job', 'ticked off # jobs'); add(n('uploaded'), 'added photos', 'added photos # times'); add(n('bought'), 'bought something', 'bought # things');
+  add(n('created'), 'started a project', 'started # projects'); add(n('commented'), 'left a comment', 'left # comments'); add(n('decided'), 'made a decision', 'made # decisions');
+  add(n('paid'), 'recorded a payment', 'recorded # payments'); add(n('quoted'), 'added a quote', 'added # quotes'); add(n('home_care'), 'did a home care job', 'did # home care jobs'); add(n('finished'), 'finished a project', 'finished # projects');
+  const who = [...new Set(acts.map(a => (member(a.created_by) || {}).display_name).filter(Boolean))];
+  return { acts, text: `${who.join(' and ') || 'Your partner'} ${parts.length ? parts.slice(0, -1).join(', ') + (parts.length > 1 ? ' and ' : '') + parts[parts.length - 1] : 'made some changes'}.` };
 }
 
 /* capture keyword shortcuts (rules, not AI) */
@@ -1003,6 +1266,7 @@ function parseCapture(text) {
 async function exportData(withPhotos) {
   const tables = {}; for (const t of SYNC_TABLES) tables[t] = db.all(t);
   const out = { app: 'house-projects', version: 1, exported_at: nowIso(), household: S.household, members: S.members, tables };
+  saveMeta('lastExport', nowIso());
   if (withPhotos) { out.blobs = {}; for (const [k, b] of await IDB.all('blobs')) out.blobs[k] = await blobToDataUrl(b); }
   return out;
 }
@@ -1026,7 +1290,7 @@ async function importData(data) {
       db._put(t, r); enqueue({ kind: 'upsert', table: t, id: r.id, data: pick(t, r) }); n++;
     }
   }
-  if (data.blobs) for (const k in data.blobs) { const nk = remapPath(k); const b = await dataUrlToBlob(data.blobs[k]); await IDB.put('blobs', nk, b); enqueue({ kind: 'upload', key: nk, path: nk, table: 'assets', id: nk }); }
+  if (data.blobs) for (const k in data.blobs) { const nk = remapPath(k); const b = data.blobs[k] instanceof Blob ? data.blobs[k] : await dataUrlToBlob(data.blobs[k]); await IDB.put('blobs', nk, b); enqueue({ kind: 'upload', key: nk, path: nk, table: 'assets', id: nk }); }
   notify(); return n;
 }
 
@@ -1176,7 +1440,12 @@ document.addEventListener('change', e => {
     if (t === 'projects' && f === 'status' && v === 'done') patch.completed_at = nowIso();
     if (t === 'projects' && f === 'status' && v === 'in_progress') { const r = db.get('projects', id); if (r && !r.started_at) patch.started_at = nowIso(); }
     if (t === 'items' && f === 'status' && v === 'delivered') { const r = db.get('items', id); if (r && !r.delivered_on) patch.delivered_on = today(); }
-    if (t === 'measurements' && f === 'value' && v != null) { patch.measured_on = today(); patch.measured_by = S.user.id; }
+    if (t === 'measurements' && f === 'value') {
+      const m = parseMeasure(el.value); if (el.value.trim() && !m) { toast('Enter a number, like 4200 or 4.2m'); el.value = db.get(t, id)?.value ?? ''; return; }
+      patch.value = m ? m.value : null; if (m && m.unit) patch.unit = m.unit;
+      if (m) { patch.measured_on = today(); patch.measured_by = S.user.id; }
+    }
+    if (t === 'moodboard_elements' && f === 'url' && v && !/^https?:\/\//i.test(v)) { toast('Links must start with https://'); el.value = db.get(t, id)?.url || ''; return; }
     db.update(t, id, patch);
     return;
   }
@@ -1195,7 +1464,7 @@ const ACT = {}, SUBMIT = {}, CHANGE = {};
 /* ---------- sheets ---------- */
 const SHEET = { el: null, scrim: null, fn: null };
 function openSheet(fn) {
-  closeSheet(true);
+  closeSheet(true); $('.toast')?.remove();
   SHEET.fn = typeof fn === 'function' ? fn : () => fn;
   const scrim = document.createElement('div'); scrim.className = 'scrim'; scrim.dataset.act = 'sheet-close';
   const el = document.createElement('div'); el.className = 'sheet'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
@@ -1205,9 +1474,9 @@ function openSheet(fn) {
   requestAnimationFrame(() => { scrim.classList.add('on'); el.classList.add('on'); const af = $('[data-autofocus]', el); if (af && window.innerWidth > 700) af.focus(); else if (af && af.dataset.autofocus === 'always') af.focus(); });
   document.body.style.overflow = 'hidden';
 }
-function refreshSheet() {
+function refreshSheet(force) {
   if (!SHEET.el || !SHEET.fn) return;
-  if (typing() && SHEET.el.contains(document.activeElement)) return;
+  if (!force && typing() && SHEET.el.contains(document.activeElement)) return;
   const html = SHEET.fn(); if (html == null) { closeSheet(); return; }
   $('.shb', SHEET.el).innerHTML = html; hydrateImages(SHEET.el);
 }
@@ -1222,12 +1491,16 @@ const sheetHead = (title, extra = '') => `<div class="sht"><h2>${title}</h2><div
 
 /* ---------- toast ---------- */
 let toastT;
-function toast(msg, undo) {
+/* toast(message, undoFn?, {label, fn}?) */
+function toast(msg, undo, action) {
   $('.toast')?.remove(); const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status');
-  t.innerHTML = `<span>${esc(msg)}</span>${undo ? '<button>Undo</button>' : ''}`; document.body.appendChild(t);
-  if (undo) t.querySelector('button').onclick = () => { undo(); t.remove(); };
-  clearTimeout(toastT); toastT = setTimeout(() => t.remove(), undo ? 6000 : 2600);
+  t.innerHTML = `<span>${esc(msg)}</span>${action ? `<button data-k="a">${esc(action.label)}</button>` : ''}${undo ? '<button data-k="u">Undo</button>' : ''}`; document.body.appendChild(t);
+  if (undo) t.querySelector('[data-k=u]').onclick = () => { undo(); t.remove(); };
+  if (action) t.querySelector('[data-k=a]').onclick = () => { action.fn(); t.remove(); };
+  clearTimeout(toastT); toastT = setTimeout(() => t.remove(), undo || action ? 7000 : 2600);
 }
+/* Only ever put web links in href attributes. */
+const safeUrl = u => /^https?:\/\//i.test(String(u || '').trim()) ? String(u).trim() : '#';
 function softDelete(t, id, label) { db.remove(t, id); toast(`${label || 'Deleted'}`, () => db.update(t, id, { deleted_at: null })); }
 
 /* ---------- shared components ---------- */
@@ -1262,7 +1535,7 @@ function taskRow(t, o = {}) {
   return `<div class="row ${t.status === 'done' ? 'done' : ''} ${o.boxed ? 'boxed' : ''}" data-go="#/task/${t.id}">
     <button class="chk ${t.status === 'done' ? 'on' : ''} ${blocked ? 'blocked' : ''}" data-act="task-toggle" data-id="${t.id}" aria-label="${t.status === 'done' ? 'Mark not done' : 'Mark done'}">${t.status === 'done' ? ico('check', 16) : ''}</button>
     <span class="swa" style="background:${p ? catColour(p.category_id) : 'var(--rule)'}"></span>
-    <div class="t"><b>${esc(t.title)}</b><small>${bits.join(' · ')}</small></div>
+    <div class="t"><a class="rl" href="#/task/${t.id}"><b>${esc(t.title)}</b></a><small>${bits.join(' · ')}</small></div>
     <div class="r">${t.type !== 'diy' ? typeTag(t.type) : ''}${whoChip(t.assignee_user_id, t.assignee_both)}</div></div>`;
 }
 ACT['task-toggle'] = el => { const t = db.get('tasks', el.dataset.id); if (!t) return; setTaskStatus(t, t.status === 'done' ? 'todo' : 'done'); el.closest('.row')?.classList.add('ticked'); };
@@ -1272,16 +1545,20 @@ function itemRow(i, o = {}) {
   return `<div class="row" data-go="#/item/${i.id}">
     ${o.cart ? `<button class="chk sq ${i.in_cart ? 'on' : ''}" data-act="cart" data-id="${i.id}" aria-label="In trolley">${i.in_cart ? ico('check', 14) : ''}</button>` : ''}
     ${i.image_asset_id ? `<img data-asset="${i.image_asset_id}" data-thumb="1" alt="" style="width:40px;height:40px;object-fit:cover;border-radius:2px;flex:none;background:var(--chip)">` : ''}
-    <div class="t"><b>${esc(i.name)}</b><small>${[i.qty && Number(i.qty) !== 1 ? `<span class="mono">× ${fmtN(i.qty, 2)}${i.unit ? ' ' + esc(i.unit) : ''}</span>` : '', o.showStore !== false && i.store ? esc(i.store) : '', i.sku ? `<span class="mono">${esc(i.sku)}</span>` : '', p ? esc(p.title) : '', o.showStatus ? esc(lbl(ITEM_STATUS, i.status)) : ''].filter(Boolean).join(' · ')}</small></div>
-    <div class="r">${total ? `<span class="mono small">${money(total)}</span>` : ''}${link ? `<a class="iconbtn" href="${attr(link.url)}" target="_blank" rel="noopener" aria-label="Open in store">${ico('open', 18)}</a>` : ''}${o.got ? `<button class="btn sm" data-act="item-got" data-id="${i.id}">Got it</button>` : ''}</div></div>`;
+    <div class="t"><a class="rl" href="#/item/${i.id}"><b>${esc(i.name)}</b></a><small>${[i.qty && Number(i.qty) !== 1 ? `<span class="mono">× ${fmtN(i.qty, 2)}${i.unit ? ' ' + esc(i.unit) : ''}</span>` : '', o.showStore !== false && i.store ? esc(i.store) : '', i.sku ? `<span class="mono">${esc(i.sku)}</span>` : '', p ? esc(p.title) : '', o.showStatus ? esc(lbl(ITEM_STATUS, i.status)) : ''].filter(Boolean).join(' · ')}</small></div>
+    <div class="r">${total ? `<span class="mono small">${money(total)}</span>` : ''}${link ? `<a class="iconbtn" href="${attr(safeUrl(link.url))}" target="_blank" rel="noopener" aria-label="Open in store">${ico('open', 18)}</a>` : ''}${o.toBuy && ['considering', 'decided'].includes(i.status) ? `<button class="chip ${i.status === 'decided' ? 'on' : ''}" data-act="to-buy" data-id="${i.id}" aria-pressed="${i.status === 'decided'}">${i.status === 'decided' ? 'On Shop list' : 'To buy'}</button>` : ''}${o.got ? `<button class="btn sm" data-act="item-got" data-id="${i.id}">Got it</button>` : ''}</div></div>`;
 }
 const primaryLink = iid => db.all('item_links', l => l.item_id === iid).sort(by(l => (l.is_primary ? 0 : 1) * 1000 + (l.sort || 0)))[0] || null;
 ACT.cart = el => { const i = db.get('items', el.dataset.id); db.update('items', i.id, { in_cart: !i.in_cart }); };
-ACT['item-got'] = el => { const i = db.get('items', el.dataset.id); db.update('items', i.id, { status: 'delivered', in_cart: false, delivered_on: today() }); logActivity('bought', 'item', i.id, `Got ${i.name}`); toast('Marked as got', () => db.update('items', i.id, { status: 'decided', delivered_on: null })); };
+ACT['item-got'] = el => {
+  const i = db.get('items', el.dataset.id); db.update('items', i.id, { status: 'delivered', in_cart: false, delivered_on: today() }); logActivity('bought', 'item', i.id, `Got ${i.name}`);
+  const closed = closeBuyTaskIfDone(i.task_id);
+  toast(closed ? `Got it. "${closed.title}" is done` : 'Got it', () => { db.update('items', i.id, { status: 'decided', delivered_on: null }); if (closed) setTaskStatus(closed, 'todo'); }, { label: 'Price & receipt', fn: () => ACT['got-details']({ dataset: { id: i.id } }) });
+};
 function mRow(m, o = {}) {
   const ctx = [m.group_name, o.showSpace && m.space_id ? (db.get('spaces', m.space_id) || {}).name : '', o.showProject && m.project_id ? (db.get('projects', m.project_id) || {}).title : '', m.qty > 1 ? `× ${m.qty}` : '', lbl(M_KINDS, m.kind)].filter(Boolean).map(esc).join(' · ');
   return `<div class="mrow ${m.value == null ? 'todo' : ''}"><div class="t"><b>${esc(m.label)}</b><small>${ctx}</small></div>
-  <input class="mval" ${bind('measurements', m.id, 'value', 'num')} value="${attr(m.value ?? '')}" inputmode="decimal" placeholder="____" aria-label="${attr(m.label)} value"><span class="unit">${esc(m.unit === 'm2' ? 'm²' : m.unit)}</span>
+  <input class="mval" ${bind('measurements', m.id, 'value', 'text')} value="${attr(m.value ?? '')}" inputmode="decimal" placeholder="____" aria-label="${attr(m.label)} value"><span class="unit">${esc(m.unit === 'm2' ? 'm²' : m.unit)}</span>
   <button class="iconbtn" data-act="m-edit" data-id="${m.id}" aria-label="Edit">${ico('right', 18)}</button></div>`;
 }
 function paintChip(f, href) { return `<a class="pchip" href="${href || '#/paint/' + f.id}"><span style="background:${attr(f.hex || '#ddd')}"></span><p>${esc(f.name)}</p><small>${esc([f.brand, lbl(SHEENS, f.sheen)].filter(Boolean).join(' · '))}</small></a>`; }
@@ -1293,7 +1570,7 @@ async function handleUpload(el) {
   try {
     let n = 0;
     for (const f of files) {
-      const a = await addImage(f); n++;
+      const a = kind === 'quote-doc' ? await addFile(f) : await addImage(f); n++;
       if (kind === 'mb') { db.insert('moodboard_elements', { project_id: id, kind: 'image', asset_id: a.id, sort: Date.now() % 1e9 }); }
       else if (kind === 'mbspace') { db.insert('moodboard_elements', { space_id: id, kind: 'image', asset_id: a.id, sort: Date.now() % 1e9 }); }
       else if (kind === 'cover') db.update('projects', id, { cover_asset_id: a.id });
@@ -1303,6 +1580,8 @@ async function handleUpload(el) {
       else if (kind === 'swatch-photo') db.update('finishes', id, { swatch_asset_id: a.id });
       else if (kind === 'm-photo') db.update('measurements', id, { photo_asset_id: a.id });
       else if (kind === 'cap') { CAPTURE.photos.push(a.id); refreshSheet(); }
+      else if (kind === 'before' || kind === 'after') { db.update('projects', id, { [kind + '_asset_id']: a.id }); logActivity('uploaded', 'project', id, `Added the ${kind} photo for ${db.get('projects', id)?.title || 'a project'}`); }
+      else if (kind === 'quote-doc') { const q = db.get('quotes', id); const d = db.insert('documents', { kind: 'quote', title: 'Quote' + ((db.get('contacts', q.contact_id) || {}).name ? ' from ' + db.get('contacts', q.contact_id).name : ''), asset_id: a.id, doc_date: today(), project_id: q.project_id, contact_id: q.contact_id }); db.update('quotes', id, { document_id: d.id }); }
     }
     if (kind === 'mb' && n) logActivity('uploaded', 'project', id, `Added ${n} image${n > 1 ? 's' : ''} to ${db.get('projects', id)?.title || 'a mood board'}`);
   } catch (e) { toast(e.message || 'Upload failed'); }
@@ -1320,13 +1599,16 @@ function weekendDays() {
   if (dow === 0) return [addDays(t, -1), t];
   return [addDays(t, 6 - dow), addDays(t, 7 - dow)];
 }
+/* Today filter: everyone, just me, or just my partner. Unassigned jobs count for everyone. */
+function whoFilter() { const v = viewPref('todaywho', 'all'); return t => v === 'all' || t.assignee_both || !t.assignee_user_id || t.assignee_user_id === v; }
 VIEWS.today = () => {
   const t0 = today(); const dow = new Date().getDay(); const wk = dow === 0 || dow === 5 || dow === 6;
-  const open = db.all('tasks', t => !t.in_inbox && t.status !== 'done');
+  const wf = whoFilter(); const who = viewPref('todaywho', 'all');
+  const open = db.all('tasks', t => !t.in_inbox && t.status !== 'done' && wf(t));
   const activeP = new Set(db.all('projects', p => !['done', 'archived', 'on_hold', 'idea'].includes(p.status)).map(p => p.id));
   const upNext = open.filter(t => t.status === 'doing' || (t.start_date && t.start_date <= t0) || (t.due_date && t.due_date <= addDays(t0, 3))).sort(by(t => (t.status === 'doing' ? '0' : '1') + (t.start_date || t.due_date || '9'))).slice(0, 8);
   const [sat, sun] = weekendDays();
-  const dayTasks = d => db.all('tasks', t => !t.in_inbox && t.start_date && t.start_date <= d && (t.end_date || t.start_date) >= d);
+  const dayTasks = d => db.all('tasks', t => !t.in_inbox && wf(t) && t.start_date && t.start_date <= d && (t.end_date || t.start_date) >= d);
   const hrs = list => list.filter(t => t.status !== 'done').reduce((s, t) => s + (TIME_HOURS[t.time_estimate] || 0), 0);
   const quick = open.filter(t => ['15m', '1h'].includes(t.time_estimate) && t.status === 'todo' && !t.start_date && (!t.project_id || activeP.has(t.project_id)) && !isBlocked(t) && !upNext.includes(t)).slice(0, 6);
   const waitingT = open.filter(t => t.status === 'waiting');
@@ -1335,20 +1617,33 @@ VIEWS.today = () => {
   const inbox = db.all('tasks', t => t.in_inbox && t.status !== 'done');
   const ents = calendarEntries(t0, addDays(t0, 6));
   const acts = db.all('activity').sort(by('created_at', -1)).slice(0, 6);
+  if (S.prevSeen === undefined) { S.prevSeen = S.meta.lastSeen || null; saveMeta('lastSeen', nowIso()); }
+  const since = S.mode === 'cloud' && S.members.length > 1 ? sinceSummary(S.prevSeen) : null;
+  const care = db.all('recurring_tasks', r => r.next_due && r.next_due <= addDays(t0, 7)).sort(by('next_due'));
+  const attention = (S.meta.attention || []).length;
+  const lastExp = S.meta.lastExport; const exportDue = db.all('projects').length > 0 && (!lastExp || (Date.now() - new Date(lastExp)) > 30 * 86400000);
   const dayCol = (d, name) => { const l = dayTasks(d); const h = hrs(l); return `<div class="card pad" style="min-width:0"><div style="display:flex;justify-content:space-between;align-items:baseline"><p class="serif" style="font-size:24px;line-height:28px">${name}</p><span class="mono tiny muted">${fmtDate(d)}${h ? ` · ${fmtN(h, 1)} h` : ''}</span></div>
     <div style="margin-top:8px">${l.length ? l.map(t => taskRow(t)).join('') : '<p class="empty" style="padding:8px 0">Nothing planned</p>'}</div></div>`; };
-  const html = `${ph(wk ? 'This weekend' : 'Today', { label: fmtDate(t0, { dow: true }), sync: true })}
+  const whoSeg = S.members.length > 1 ? `<div class="seg" role="group" aria-label="Whose jobs">${[['all', 'Everyone'], ...S.members.map(m => [m.user_id, m.user_id === S.user.id ? 'Mine' : m.display_name])].map(([k, l]) => `<button class="${who === k ? 'on' : ''}" data-act="todaywho" data-v="${k}">${esc(l)}</button>`).join('')}</div>` : '';
+  const html = `${ph(wk ? 'This weekend' : 'Today', { label: fmtDate(t0, { dow: true }), sync: true, right: whoSeg })}
+  ${S.authLost ? `<div class="banner"><span><b>Signed out.</b> Your changes are saved on this phone; sign in again to sync them.</span><button class="btn sm" data-act="relogin">Sign in</button></div>` : ''}
+  ${attention ? `<div class="banner"><span><b>${attention} change${attention > 1 ? 's' : ''} didn't sync.</b> The server refused ${attention > 1 ? 'them' : 'it'}; nothing has been thrown away.</span><a class="btn sm" href="#/settings">Review</a></div>` : ''}
+  ${since ? `<div class="banner info"><span><b>Since you last looked:</b> ${esc(since.text)}</span></div>` : ''}
   ${inbox.length ? `<a class="note-box" style="display:block;text-decoration:none;background:var(--chip);border-left-color:var(--ink)" href="#/inbox"><b>${inbox.length} in the Inbox</b> waiting to be sorted</a>` : ''}
   ${sec('Up next', upNext.length ? `<div class="list">${upNext.map(t => taskRow(t)).join('')}</div>` : '<p class="empty">Nothing urgent. Pick a quick win or plan the weekend.</p>')}
   ${sec('This week', `<div class="strip7">${Array.from({ length: 7 }, (_, i) => { const d = addDays(t0, i); const n = entriesOn(ents, d).length; const dd = pdate(d); return `<a href="#/calendar?mode=agenda&d=${d}" class="${i === 0 ? 'today' : ''}"><small>${DOW[dd.getDay()].toUpperCase()}</small><b>${dd.getDate()}</b>${Array.from({ length: Math.min(n, 4) }, () => '<i></i>').join('')}</a>`; }).join('')}</div>`, '<a class="a" href="#/calendar">Calendar</a>')}
   ${sec('Weekend planner', `<div class="plan2">${dayCol(sat, 'Saturday')}${dayCol(sun, 'Sunday')}</div>`, '<button class="a" data-act="plan">+ Plan tasks</button>')}
+  ${care.length ? sec('Home care', `<div class="list">${care.map(careRow).join('')}</div>`, '<a class="a" href="#/homecare">All</a>') : ''}
   ${quick.length ? sec('Quick wins', `<div class="list">${quick.map(t => taskRow(t)).join('')}</div>`) : ''}
   ${waitingT.length || waitingP.length ? sec('Waiting on', `<div class="list">${waitingP.map(p => `<a class="row" href="#/project/${p.id}"><span class="swa" style="background:${catColour(p.category_id)}"></span><div class="t"><b>${esc(p.title)}</b><small class="warn">${esc(p.waiting_on || 'Waiting')} · ${ago(p.updated_at)}</small></div>${statusPill(p.status)}</a>`).join('')}${waitingT.map(t => taskRow(t)).join('')}</div>`) : ''}
   ${toMeasure.length ? sec('To measure', `${toMeasure.slice(0, 5).map(m => mRow(m, { showSpace: true, showProject: true })).join('')}`, toMeasure.length > 5 ? `<a class="a" href="#/measure">All ${toMeasure.length}</a>` : '') : ''}
   ${acts.length ? sec('Activity', `<div class="list">${acts.map(a => `<div class="row" style="min-height:48px">${whoChip(a.created_by)}<div class="t"><b style="font-size:14px">${esc(a.summary)}</b><small>${ago(a.created_at)}</small></div></div>`).join('')}</div>`) : ''}
+  ${exportDue && S.mode === 'cloud' ? `<p class="tiny muted sec">No backup ${lastExp ? 'for over a month' : 'yet'}. <a href="#/settings">Export one from Settings</a>.</p>` : ''}
   ${!db.all('projects').length ? `<div class="card pad sec"><p class="h2s">Start with a project</p><p class="muted" style="margin:6px 0 14px">Add the first job on the house: something to buy, paint or get a trade in for.</p><button class="btn pri" data-act="new-project">${ico('plus', 18)}New project</button></div>` : ''}`;
   return { html };
 };
+ACT.todaywho = el => { setPref('todaywho', el.dataset.v); render(); };
+ACT.relogin = async () => { S.authLost = false; S.household = null; S.gate = 'signin'; render(); };
 ACT.plan = () => {
   const [sat, sun] = weekendDays();
   openSheet(() => {
@@ -1385,11 +1680,16 @@ VIEWS.projects = () => {
   else if (view === 'list') body = `<div class="tblw"><table class="tbl"><thead><tr><th>Project</th><th>Status</th><th>Rooms</th><th>Dates</th><th>Tasks</th><th style="text-align:right">Spent</th><th>Lead</th></tr></thead><tbody>${ps.map(p => { const st = projectStats(p); return `<tr data-go="#/project/${p.id}"><td><span class="sw" style="background:${catColour(p.category_id)};height:16px;vertical-align:middle;margin-right:8px"></span><b style="font-weight:600">${esc(p.title)}</b></td><td>${statusPill(p.status)}</td><td class="small">${projectSpaces(p.id).map(s => esc(s.name)).join(', ')}</td><td class="small">${esc(fmtRange(st.start, st.end))}</td><td class="mono small">${st.done}/${st.tasks}</td><td class="mono small" style="text-align:right">${money(st.spend)}</td><td>${whoChip(p.lead_user_id)}</td></tr>`; }).join('')}</tbody></table></div>`;
   else {
     const cols = PROJECT_STATUS.filter(([k]) => k !== 'archived' || f.archived).filter(([k]) => ps.some(p => p.status === k) || ['idea', 'planning', 'in_progress', 'done'].includes(k));
-    body = `<div class="board">${cols.map(([k, l]) => { const list = ps.filter(p => p.status === k); return `<div class="col"><div class="sh"><h2>${l} <span class="mono">${list.length}</span></h2>${k === 'in_progress' && inProg > wip ? `<span class="tiny warn">Over limit of ${wip}</span>` : ''}</div>${list.map(projectCard).join('') || '<p class="empty" style="font-size:13px">None</p>'}</div>`; }).join('')}</div>`;
+    const showDone = viewPref('showdone', '0') === '1';
+    body = `<div class="board">${cols.map(([k, l]) => { const list = ps.filter(p => p.status === k); const fold = k === 'done' && !showDone && list.length;
+      return `<div class="col"><div class="sh"><h2>${l} <span class="mono">${list.length}</span></h2>${k === 'in_progress' && inProg > wip ? `<span class="tiny warn">Over limit of ${wip}</span>` : ''}${k === 'done' && list.length ? `<button class="a" data-act="showdone">${showDone ? 'Hide' : 'Show'}</button>` : ''}</div>${fold ? `<p class="empty" style="font-size:13px">${list.length} finished. Archived automatically after 30 days.</p>` : list.map(projectCard).join('') || '<p class="empty" style="font-size:13px">None</p>'}</div>`; }).join('')}</div>`;
   }
   const loose = db.all('tasks', t => !t.project_id && !t.in_inbox && t.status !== 'done');
   return { html: projectsHeader(view) + filters + body + sec('Loose jobs', `<form data-submit="loose-add" style="display:flex;gap:8px;margin-bottom:8px"><input class="in" name="title" placeholder="Add a one-off job" autocomplete="off"><button class="btn sm">Add</button></form><div class="list">${loose.map(t => taskRow(t)).join('')}</div>`) };
 };
+ACT.showdone = () => { setPref('showdone', viewPref('showdone', '0') === '1' ? '0' : '1'); render(); };
+/* Done projects archive themselves 30 days after they were finished. */
+function autoArchive() { const cut = Date.now() - 30 * 86400000; db.all('projects', p => p.status === 'done' && p.completed_at && new Date(p.completed_at) < cut).forEach(p => db.update('projects', p.id, { status: 'archived' })); }
 CHANGE.pfilter = el => { const f = JSON.parse(viewPref('pfilter', '{}')); f[el.dataset.k] = el.value || undefined; setPref('pfilter', JSON.stringify(f)); render(); };
 ACT['pfilter-arch'] = () => { const f = JSON.parse(viewPref('pfilter', '{}')); f.archived = !f.archived; setPref('pfilter', JSON.stringify(f)); render(); };
 SUBMIT['loose-add'] = (f, fd) => { const title = (fd.get('title') || '').trim(); if (!title) return; db.insert('tasks', { title, type: 'diy', status: 'todo' }); f.reset(); };
@@ -1401,26 +1701,30 @@ ACT['new-project'] = () => {
     <label class="f"><span>Type of work</span><select name="category_id"><option value="">Choose later</option>${catOpts().map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('')}</select></label>
     <div class="f"><span>Rooms</span><div class="chips" id="np-sp">${db.all('spaces').sort(by('name')).map(s => `<button type="button" class="chip" data-act="np-space" data-id="${s.id}">${esc(s.name)}</button>`).join('')}<button type="button" class="chip dash" data-act="np-newspace">+ Room</button></div></div>
     <div class="f"><span>Start from</span><div class="chips" id="np-tpl"><button type="button" class="chip on" data-act="np-tpl" data-k="">Blank</button>${Object.entries(TEMPLATES).map(([k, t]) => `<button type="button" class="chip" data-act="np-tpl" data-k="${k}">${esc(t.name)}</button>`).join('')}</div></div>
+    <label class="f hide" id="np-paint"><span>Which paint? (works out litres and tins)</span><select name="finish_id"><option value="">Choose later</option>${paintOpts().map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('')}<option value="__new">+ Add a new paint after</option></select></label>
     <input type="hidden" name="tpl" value=""><input type="hidden" name="spaces" value="">
     <div class="grid2">${['start_date', 'end_date'].map((k, i) => `<label class="f"><span>${i ? 'Finish' : 'Start'} (optional)</span><input type="date" name="${k}"></label>`).join('')}</div>
     <div class="acts"><button type="button" class="btn ghost" data-act="sheet-close">Cancel</button><button class="btn pri">Create project</button></div></form>`);
   SHEET.state = st;
 };
 ACT['np-space'] = el => { el.classList.toggle('on'); const ids = $$('#np-sp .chip.on', SHEET.el).map(b => b.dataset.id); $('input[name=spaces]', SHEET.el).value = ids.join(','); };
-ACT['np-tpl'] = el => { $$('#np-tpl .chip', SHEET.el).forEach(b => b.classList.toggle('on', b === el)); $('input[name=tpl]', SHEET.el).value = el.dataset.k; const t = TEMPLATES[el.dataset.k]; if (t && t.cat) { const c = db.find('categories', c => c.name === t.cat); if (c) $('select[name=category_id]', SHEET.el).value = c.id; } const ti = $('input[name=title]', SHEET.el); if (t && !ti.value) ti.value = t.name; };
+ACT['np-tpl'] = el => { $$('#np-tpl .chip', SHEET.el).forEach(b => b.classList.toggle('on', b === el)); $('input[name=tpl]', SHEET.el).value = el.dataset.k; $('#np-paint', SHEET.el).classList.toggle('hide', el.dataset.k !== 'paint'); const t = TEMPLATES[el.dataset.k]; if (t && t.cat) { const c = db.find('categories', c => c.name === t.cat); if (c) $('select[name=category_id]', SHEET.el).value = c.id; } const ti = $('input[name=title]', SHEET.el); if (t && !ti.value) ti.value = t.name; };
 ACT['np-newspace'] = el => { const name = prompt('Room or area name'); if (!name || !name.trim()) return; const s = db.insert('spaces', { name: name.trim() }); const b = document.createElement('button'); b.type = 'button'; b.className = 'chip on'; b.dataset.act = 'np-space'; b.dataset.id = s.id; b.textContent = s.name; el.before(b); ACT['np-space'](b); b.classList.add('on'); const ids = $$('#np-sp .chip.on', SHEET.el).map(b => b.dataset.id); $('input[name=spaces]', SHEET.el).value = ids.join(','); };
 SUBMIT['new-project'] = (f, fd) => {
   const title = fd.get('title').trim(); if (!title) return;
   const p = db.insert('projects', { title, category_id: fd.get('category_id') || null, status: 'planning', priority: 'should', start_date: fd.get('start_date') || null, end_date: fd.get('end_date') || null, lead_user_id: S.user.id });
   const spaces = (fd.get('spaces') || '').split(',').filter(Boolean);
   spaces.forEach(sid => db.insert('project_spaces', { project_id: p.id, space_id: sid }));
-  if (fd.get('tpl')) applyTemplate(fd.get('tpl'), p, spaces[0]);
+  const fin = fd.get('finish_id');
+  if (fd.get('tpl')) applyTemplate(fd.get('tpl'), p, spaces[0], { finishId: fin && fin !== '__new' ? fin : null });
   logActivity('created', 'project', p.id, `Started "${title}"`);
   closeSheet(); go('#/project/' + p.id + '/' + (fd.get('tpl') ? 'tasks' : 'overview'));
+  if (fin === '__new') setTimeout(() => ACT['paint-new']({ dataset: { then: 'job', p: p.id, s: spaces[0] || '' } }), 300);
+  else if (fd.get('tpl')) setTimeout(() => toast('Want dates for these tasks?', null, { label: 'Plan dates', fn: () => ACT['plan-dates']({ dataset: { p: p.id } }) }), 400);
 };
 
 /* ===== Project detail ===== */
-const PTABS = [['overview', 'Overview'], ['tasks', 'Tasks'], ['board', 'Mood board'], ['shopping', 'Shopping'], ['paint', 'Paint'], ['measure', 'Measure']];
+const PTABS = [['overview', 'Overview'], ['tasks', 'Tasks'], ['board', 'Mood board'], ['shopping', 'Shopping'], ['paint', 'Paint'], ['measure', 'Measure'], ['decide', 'Decide'], ['files', 'Files']];
 VIEWS.project = (id, tab = 'overview') => {
   const p = db.get('projects', id); if (!p) return VIEWS.notfound();
   const st = projectStats(p);
@@ -1451,8 +1755,10 @@ PTAB.overview = (p, st) => {
   <div class="f"><span>Rooms</span><div class="chips">${db.all('spaces').sort(by('name')).map(s => `<button class="chip ${sps.has(s.id) ? 'on' : ''}" data-act="p-space" data-p="${p.id}" data-s="${s.id}">${esc(s.name)}</button>`).join('')}<a class="chip dash" href="#/house" style="text-decoration:none">+ Room</a></div></div>
   <div class="f"><span>Tags</span><div class="chips">${projectTags(p.id).map(t => `<button class="chip on" data-act="p-untag" data-p="${p.id}" data-t="${t.id}">${esc(t.name)} ×</button>`).join('')}
     <form data-submit="p-tag" data-p="${p.id}" style="display:inline-flex"><input class="in" name="tag" list="taglist" placeholder="Add tag" style="min-height:34px;padding:4px 12px;font-size:14px;border-radius:17px;width:140px"></form><datalist id="taglist">${db.all('tags').map(t => `<option value="${attr(t.name)}">`).join('')}</datalist></div></div>
+  ${beforeAfter(p)}
   <div class="kv sec"><div><small>Spent</small><b class="mono">${money(st.spend) || '$0'}</b></div><div><small>Planned items</small><b class="mono">${money(st.planned) || '$0'}</b></div><div><small>Tasks</small><b class="mono">${st.done} of ${st.tasks}</b></div><div><small>Started</small><b>${p.started_at ? fmtDate(isoDay(p.started_at)) : 'Not yet'}</b></div></div>
-  <div class="segs sec">${uploadBtn('cover', p.id, p.cover_asset_id ? 'Change cover photo' : 'Add cover photo')}${p.status !== 'archived' ? `<button class="btn sm" data-act="p-archive" data-id="${p.id}">Archive</button>` : `<button class="btn sm" data-act="p-unarchive" data-id="${p.id}">Restore</button>`}<button class="btn sm danger" data-act="del" data-t="projects" data-id="${p.id}" data-back="#/projects" data-l="Project deleted">${ico('trash', 16)}Delete</button></div>`;
+  ${sec('Comments', commentsBox('project', p.id))}
+  <div class="segs sec"><button class="btn sm" data-act="plan-dates" data-p="${p.id}">${ico('cal', 16)}Plan dates</button>${uploadBtn('cover', p.id, p.cover_asset_id ? 'Change cover photo' : 'Add cover photo')}${p.status !== 'archived' ? `<button class="btn sm" data-act="p-archive" data-id="${p.id}">Archive</button>` : `<button class="btn sm" data-act="p-unarchive" data-id="${p.id}">Restore</button>`}<button class="btn sm danger" data-act="del" data-t="projects" data-id="${p.id}" data-back="#/projects" data-l="Project deleted">${ico('trash', 16)}Delete</button></div>`;
 };
 ACT['p-space'] = el => { const { p, s } = el.dataset; const ex = db.find('project_spaces', l => l.project_id === p && l.space_id === s); if (ex) db.remove('project_spaces', ex.id); else db.upsertBy('project_spaces', l => l.project_id === p && l.space_id === s, { project_id: p, space_id: s }); };
 SUBMIT['p-tag'] = (f, fd) => { const name = (fd.get('tag') || '').trim().toLowerCase(); if (!name) return; const tag = db.find('tags', t => t.name === name) || db.upsertBy('tags', t => t.name === name, { name }); const p = f.dataset.p; db.upsertBy('project_tags', l => l.project_id === p && l.tag_id === tag.id, { project_id: p, tag_id: tag.id }); };
@@ -1465,7 +1771,8 @@ PTAB.tasks = p => {
   const tasks = projectTasks(p.id).sort(by(t => (t.sort ?? 0)));
   const groups = [['doing', 'Doing'], ['todo', 'To do'], ['waiting', 'Waiting']];
   const done = tasks.filter(t => t.status === 'done');
-  return `<form data-submit="task-add" data-p="${p.id}" class="card pad" style="margin-bottom:8px">
+  return `<div class="segs" style="justify-content:flex-end;margin-bottom:8px"><button class="btn sm" data-act="plan-dates" data-p="${p.id}">${ico('cal', 16)}Plan dates</button></div>
+  <form data-submit="task-add" data-p="${p.id}" class="card pad" style="margin-bottom:8px">
     <div style="display:flex;gap:8px"><input class="in" name="title" placeholder="Add a task" autocomplete="off"><button class="btn pri sm" style="min-height:44px">Add</button></div>
     <div class="chips" style="margin-top:10px">${TASK_TYPES.map(([k, l], i) => `<label><input type="radio" name="type" value="${k}" class="sr" ${i === 1 ? 'checked' : ''}><span class="ty" style="cursor:pointer;height:30px;line-height:28px;min-width:60px">${l}</span></label>`).join('')}</div></form>
   ${groups.map(([k, l]) => { const list = tasks.filter(t => t.status === k); return list.length ? sec(l, `<div class="list">${list.map(t => taskRow(t, { showProject: false })).join('')}</div>`) : ''; }).join('')}
@@ -1488,7 +1795,8 @@ function myReaction(type, id) { return db.find('reactions', r => r.target_type =
 function reactionsBar(type, id) {
   const rs = db.all('reactions', r => r.target_type === type && r.target_id === id);
   return S.members.map((m, i) => { const r = rs.find(x => x.user_id === m.user_id); const mine = m.user_id === S.user.id; const v = r ? r.value : null;
-    return `<button class="rx ${v ? v : 'none'}" ${mine ? `data-act="react" data-type="${type}" data-id="${id}"` : 'disabled'} aria-label="${attr(m.display_name)}: ${v || 'no reaction'}"><span class="who" style="background:${personColour(m, i)}">${esc(initial(m))}</span>${v ? { love: 'Love', like: 'Like', no: 'No' }[v] : (mine ? 'React' : '·')}</button>`; }).join('');
+    const text = v ? { love: 'Love', like: 'Like', no: 'No' }[v] : (mine ? 'React' : '·');
+    return `<button class="rx ${v ? v : 'none'}" ${mine ? `data-act="react" data-type="${type}" data-id="${id}"` : 'disabled'} ><span class="who" style="background:${personColour(m, i)}" aria-hidden="true">${esc(initial(m))}</span>${text === '·' ? '<span aria-hidden="true">·</span><span class="sr">No reaction</span>' : text}<span class="sr"> (${esc(m.display_name)})</span></button>`; }).join('');
 }
 ACT.react = el => { const { type, id } = el.dataset; const r = myReaction(type, id); const next = { null: 'love', love: 'like', like: 'no', no: null }[r ? r.value : 'null'];
   const any = db.findAny('reactions', x => x.target_type === type && x.target_id === id && x.user_id === S.user.id);
@@ -1499,12 +1807,12 @@ function mbTile(e) {
   if (e.kind === 'image') inner = `<div class="im"><img data-asset="${e.asset_id}" data-thumb="1" alt="${attr(e.caption || '')}" loading="lazy"></div>`;
   else if (e.kind === 'swatch') { const f = e.finish_id ? db.get('finishes', e.finish_id) : null; inner = `<div class="sw-big" style="background:${attr(e.hex || f?.hex || '#ccc')}"></div><div class="bd" style="padding-bottom:0"><p class="serif" style="font-size:17px">${esc(f ? f.name : (e.body || e.hex || ''))}</p><p class="mono tiny muted">${esc(f ? [f.brand, lbl(SHEENS, f.sheen)].filter(Boolean).join(' · ') : (e.hex || ''))}</p></div>`; }
   else if (e.kind === 'note') inner = `<div class="note">${esc(e.body || '')}</div>`;
-  else if (e.kind === 'link' || e.kind === 'product') inner = `<a class="lnk" href="${attr(e.url || '#')}" target="_blank" rel="noopener"><span class="lbl">${esc(retailerOf(e.url) || 'Link')}</span><b>${esc(e.link_title || domainOf(e.url))}</b><span class="tiny muted" style="display:flex;gap:4px;align-items:center;margin-top:6px">${ico('open', 14)}Open</span></a>`;
+  else if (e.kind === 'link' || e.kind === 'product') inner = `<a class="lnk" href="${attr(safeUrl(e.url))}" target="_blank" rel="noopener"><span class="lbl">${esc(retailerOf(e.url) || 'Link')}</span><b>${esc(e.link_title || domainOf(e.url))}</b><span class="tiny muted" style="display:flex;gap:4px;align-items:center;margin-top:6px">${ico('open', 14)}Open</span></a>`;
   const item = e.item_id ? db.get('items', e.item_id) : null;
   return `<div class="tile ${e.pinned ? 'pinned' : ''}">${inner}
     <button class="pin ${e.pinned ? 'on' : ''}" data-act="mb-pin" data-id="${e.id}" aria-label="${e.pinned ? 'Unpin' : 'Pin as chosen'}">${ico('pin', 16)}</button>
     <div class="bd">${e.caption ? `<p class="cap">${esc(e.caption)}</p>` : ''}${item ? `<a class="tiny" href="#/item/${item.id}">${esc(item.name)}</a>` : ''}
-    <div class="rxs">${reactionsBar('moodboard_element', e.id)}<button class="iconbtn" style="width:30px;height:30px;margin-left:auto" data-act="mb-edit" data-id="${e.id}" aria-label="Edit">${ico('right', 16)}</button></div></div></div>`;
+    <div class="rxs">${reactionsBar('moodboard_element', e.id)}${db.all('comments', c => c.target_type === 'moodboard_element' && c.target_id === e.id).length ? `<span class="tiny muted">${ico('note', 14)}${db.all('comments', c => c.target_type === 'moodboard_element' && c.target_id === e.id).length}</span>` : ''}<button class="iconbtn" style="width:30px;height:30px;margin-left:auto" data-act="mb-edit" data-id="${e.id}" aria-label="Edit">${ico('right', 16)}</button></div></div></div>`;
 }
 ACT['mb-pin'] = el => { const e = db.get('moodboard_elements', el.dataset.id); db.update('moodboard_elements', e.id, { pinned: !e.pinned }); };
 ACT['mb-add'] = el => {
@@ -1535,8 +1843,9 @@ ACT['mb-edit'] = el => {
     ${e.kind === 'swatch' ? `<div class="grid2"><label class="f"><span>Colour</span><input type="color" ${bind('moodboard_elements', e.id, 'hex')} value="${attr(e.hex || '#cccccc')}"></label>${fText('moodboard_elements', e, 'body', 'Name')}</div>` : ''}
     ${items.length ? fSel('moodboard_elements', e, 'item_id', 'This exact item', items) : ''}
     ${fSel('moodboard_elements', e, 'finish_id', 'This paint', paintOpts())}
-    ${e.url ? `<p style="margin-bottom:12px"><a href="${attr(e.url)}" target="_blank" rel="noopener">Open source ${esc(domainOf(e.url))}</a></p>` : ''}
+    ${e.url ? `<p style="margin-bottom:12px"><a href="${attr(safeUrl(e.url))}" target="_blank" rel="noopener">Open source ${esc(domainOf(e.url))}</a></p>` : ''}
     <div class="segs">${fChk('moodboard_elements', e, 'pinned', 'Pinned as the chosen one')}</div>
+    ${sec('Comments', commentsBox('moodboard_element', e.id))}
     <div class="acts">${e.project_id && e.kind === 'image' ? `<button class="btn sm" data-act="mb-cover" data-id="${e.id}">Use as cover</button>` : ''}<button class="btn sm danger" data-act="del" data-t="moodboard_elements" data-id="${e.id}" data-l="Removed from board">${ico('trash', 16)}Remove</button></div>`; });
 };
 ACT['mb-cover'] = el => { const e = db.get('moodboard_elements', el.dataset.id); db.update('projects', e.project_id, { cover_asset_id: e.asset_id }); toast('Cover updated'); };
@@ -1560,10 +1869,13 @@ PTAB.shopping = p => {
   const items = db.all('items', i => i.project_id === p.id).sort(by('sort'));
   const groups = ITEM_STATUS.map(([k, l]) => [k, l, items.filter(i => i.status === k)]).filter(g => g[2].length);
   const planned = items.filter(i => i.status !== 'returned').reduce((s, i) => s + (Number(i.unit_price) || 0) * (Number(i.qty) || 1), 0);
+  const nConsider = items.filter(i => i.status === 'considering').length;
   return `<form data-submit="item-add" data-p="${p.id}" class="card pad" style="margin-bottom:8px"><div style="display:flex;gap:8px"><input class="in" name="name" placeholder="Add an item, or paste a product link" autocomplete="off"><button class="btn pri sm" style="min-height:44px">Add</button></div></form>
-  ${planned ? `<p class="mono small muted" style="margin:8px 0">${items.length} items · ${money(planned)} planned</p>` : ''}
-  ${groups.map(([k, l, list]) => sec(l, `<div class="list">${list.map(i => itemRow(i)).join('')}</div>`)).join('') || '<p class="empty">Nothing to buy yet.</p>'}`;
+  <div class="segs" style="justify-content:space-between;margin:8px 0">${planned ? `<p class="mono small muted">${items.length} items · ${money(planned)} planned</p>` : '<span></span>'}${nConsider ? `<button class="btn sm" data-act="all-to-buy" data-p="${p.id}">Add all ${nConsider} to the Shop list</button>` : ''}</div>
+  ${groups.map(([k, l, list]) => sec(l, `<div class="list">${list.map(i => itemRow(i, { toBuy: true })).join('')}</div>`)).join('') || '<p class="empty">Nothing to buy yet.</p>'}`;
 };
+ACT['all-to-buy'] = el => { const list = db.all('items', i => i.project_id === el.dataset.p && i.status === 'considering'); list.forEach(i => db.update('items', i.id, { status: 'decided' })); toast(`${list.length} on the Shop list`, () => list.forEach(i => db.update('items', i.id, { status: 'considering' }))); };
+ACT['to-buy'] = el => { const i = db.get('items', el.dataset.id); db.update('items', i.id, { status: i.status === 'decided' ? 'considering' : 'decided' }); };
 SUBMIT['item-add'] = (f, fd) => { const v = (fd.get('name') || '').trim(); if (!v) return; const pid = f.dataset.p; const u = firstUrl(v); const name = v.replace(u, '').trim() || (u ? (nameFromUrl(u) || retailerOf(u) + ' item') : v);
   const it = db.insert('items', { project_id: pid, name, qty: 1, status: 'considering', store: u ? retailerOf(u) : null, sort: Date.now() % 1e9 });
   if (u) db.insert('item_links', { item_id: it.id, url: u, retailer: retailerOf(u), is_primary: true, price_checked_on: today() });
@@ -1620,14 +1932,16 @@ VIEWS.task = id => {
     ${fSel('tasks', t, 'space_id', 'Room', spaceOpts())}${fSel('tasks', t, 'project_id', 'Project', projectOpts(), { blank: 'Loose job' })}
   </div>
   ${t.status === 'waiting' ? fText('tasks', t, 'waiting_on', 'Waiting on', { ph: 'Tiles to arrive' }) : ''}
+  ${t.type === 'trade' ? tradeBlock(t) : ''}
   ${fChk('tasks', t, 'is_milestone', 'Milestone (shows as a diamond on the timeline)')}
   ${t.type === 'admin' ? fText('tasks', t, 'reference_no', 'Reference number') : ''}
   ${fArea('tasks', t, 'notes', 'Notes')}
   ${sec('Checklist', `${chk.map(c => `<div class="row" style="min-height:48px"><button class="chk sq ${c.done ? 'on' : ''}" data-act="chk" data-id="${c.id}" aria-label="Tick">${c.done ? ico('check', 14) : ''}</button><input class="ie" ${bind('checklist_items', c.id, 'body')} value="${attr(c.body)}" style="${c.done ? 'text-decoration:line-through;color:var(--ink-3)' : ''}"><button class="iconbtn" data-act="chk-del" data-id="${c.id}" aria-label="Remove">${ico('close', 16)}</button></div>`).join('')}
     <form data-submit="chk-add" data-t="${t.id}" style="display:flex;gap:8px;margin-top:8px"><input class="in" name="body" placeholder="Add a step" autocomplete="off"><button class="btn sm">Add</button></form>`)}
   ${t.type === 'buy' || items.length ? sec('Things to buy', `<div class="list">${items.map(i => itemRow(i, { showStatus: true })).join('')}</div><form data-submit="titem-add" data-t="${t.id}" style="display:flex;gap:8px;margin-top:8px"><input class="in" name="name" placeholder="Item name or product link" autocomplete="off"><button class="btn sm">Add</button></form>`) : ''}
-  ${p ? sec('Depends on', `${deps.map(d => { const o = db.get('tasks', d.depends_on_task_id); return o ? `<div class="row" style="min-height:48px"><div class="t"><b>${esc(o.title)}</b><small>${o.status === 'done' ? 'Done' : 'Not done yet'}</small></div><div class="r"><label class="tiny muted">wait <input class="mval" style="width:60px;min-height:34px" ${bind('task_dependencies', d.id, 'lag_days', 'int')} value="${d.lag_days || 0}" inputmode="numeric"> days</label><button class="iconbtn" data-act="dep-del" data-id="${d.id}" aria-label="Remove">${ico('close', 16)}</button></div></div>` : ''; }).join('')}
-    ${sibs.length ? `<form data-submit="dep-add" data-t="${t.id}" style="display:flex;gap:8px;margin-top:8px"><select class="in sel" name="dep"><option value="">Choose a task that has to happen first</option>${sibs.map(x => `<option value="${x.id}">${esc(x.title)}</option>`).join('')}</select><button class="btn sm">Add</button></form>` : ''}`) : ''}
+  ${p ? sec('Depends on', `${deps.map(d => { const o = db.get('tasks', d.depends_on_task_id); return o ? `<div class="row" style="min-height:48px"><div class="t"><b>${esc(o.title)}</b><small>${o.status === 'done' ? 'Done' : 'Not done yet'}</small></div><div class="r"><label class="tiny muted">wait <input class="mval" style="width:60px;min-height:34px" ${bind('task_dependencies', d.id, 'lag_days', 'int')} value="${d.lag_days || 0}" inputmode="numeric" aria-label="Days to wait after ${attr(o.title)}"> days</label><button class="iconbtn" data-act="dep-del" data-id="${d.id}" aria-label="Remove">${ico('close', 16)}</button></div></div>` : ''; }).join('')}
+    ${sibs.length ? `<form data-submit="dep-add" data-t="${t.id}" style="display:flex;gap:8px;margin-top:8px"><select class="in sel" name="dep" aria-label="Task that has to happen first"><option value="">Choose a task that has to happen first</option>${sibs.map(x => `<option value="${x.id}">${esc(x.title)}</option>`).join('')}</select><button class="btn sm">Add</button></form>` : ''}`) : ''}
+  ${sec('Comments', commentsBox('task', t.id))}
   <div class="acts sec" style="justify-content:flex-start"><button class="btn sm danger" data-act="del" data-t="tasks" data-id="${t.id}" data-back="${p ? `#/project/${p.id}/tasks` : '#/projects'}" data-l="Task deleted">${ico('trash', 16)}Delete task</button></div>`;
   return { html, section: 'projects', narrow: true };
 };
@@ -1650,10 +1964,11 @@ VIEWS.item = id => {
   const html = `<a class="back" href="${p ? `#/project/${p.id}/shopping` : '#/shop'}">${ico('back', 16)}${esc(p ? p.title : 'Shop')}</a>
   <input class="ie title" style="margin-top:8px" ${bind('items', i.id, 'name')} value="${attr(i.name)}" aria-label="Item name">
   <div class="meta" style="margin:8px 0 16px">${statusPill(i.status === 'delivered' || i.status === 'installed' ? 'done' : i.status === 'ordered' ? 'in_progress' : 'planning', [[i.status === 'delivered' || i.status === 'installed' ? 'done' : i.status === 'ordered' ? 'in_progress' : 'planning', lbl(ITEM_STATUS, i.status)]])}${i.unit_price ? `<span class="mono">${money((Number(i.unit_price) || 0) * (Number(i.qty) || 1))}</span>` : ''}</div>
-  ${links.length ? `<a class="btn pri" href="${attr(links[0].url)}" target="_blank" rel="noopener" style="margin-bottom:16px">${ico('open', 18)}Open in ${esc(links[0].retailer || retailerOf(links[0].url) || 'store')}</a>` : ''}
+  <div class="rxs" style="margin-bottom:14px;display:flex;gap:6px">${reactionsBar('item', i.id)}</div>
+  ${links.length ? `<a class="btn pri" href="${attr(safeUrl(links[0].url))}" target="_blank" rel="noopener" style="margin-bottom:16px">${ico('open', 18)}Open in ${esc(links[0].retailer || retailerOf(links[0].url) || 'store')}</a>` : ''}
   ${sec('Where to buy it', `${links.map(l => `<div class="linkrow"><span class="fav">${esc((l.retailer || retailerOf(l.url) || '?').charAt(0))}</span><div class="t"><b>${esc(l.retailer || retailerOf(l.url))}${l.title ? ' · ' + esc(l.title) : ''}</b><small>${esc(domainOf(l.url))}${l.price_checked_on ? ' · checked ' + fmtDate(l.price_checked_on) : ''}</small></div>
     <input class="mval" style="width:96px;min-height:36px" ${bind('item_links', l.id, 'price', 'num')} value="${attr(l.price ?? '')}" placeholder="$" inputmode="decimal" aria-label="Price">
-    <button class="iconbtn" data-act="link-primary" data-id="${l.id}" aria-label="Make main link" style="${l.is_primary ? 'color:var(--warn)' : ''}">${ico('star', 18)}</button><a class="iconbtn" href="${attr(l.url)}" target="_blank" rel="noopener" aria-label="Open">${ico('open', 18)}</a><button class="iconbtn" data-act="link-del" data-id="${l.id}" aria-label="Remove">${ico('close', 16)}</button></div>`).join('')}
+    <button class="iconbtn" data-act="link-primary" data-id="${l.id}" aria-label="Make main link" style="${l.is_primary ? 'color:var(--warn)' : ''}">${ico('star', 18)}</button><a class="iconbtn" href="${attr(safeUrl(l.url))}" target="_blank" rel="noopener" aria-label="Open">${ico('open', 18)}</a><button class="iconbtn" data-act="link-del" data-id="${l.id}" aria-label="Remove">${ico('close', 16)}</button></div>`).join('')}
     <form data-submit="link-add" data-i="${i.id}" class="grid2" style="margin-top:10px;grid-template-columns:1fr 110px auto;gap:8px"><input class="in" name="url" type="url" placeholder="Product link" inputmode="url"><input class="in mono" name="price" placeholder="Price" inputmode="decimal"><button class="btn sm" style="min-height:44px">Add</button></form>
     <p class="hint" style="margin-top:8px">The cheapest price becomes the item price unless you set it yourself. Star a link to make it the main one.</p>`)}
   ${sec('Details', `<div class="grid2" style="gap:0 16px">
@@ -1668,6 +1983,9 @@ VIEWS.item = id => {
   ${fArea('items', i, 'notes', 'Notes')}`)}
   ${fits.length && (i.w_mm || i.d_mm || i.h_mm) ? sec('Will it fit?', fits.map(m => { const d = dim[m.kind]; if (!d) return ''; const space = toMm(Number(m.value), m.unit); const gap = space - d; return `<div class="mrow"><div class="t"><b>${esc(m.label)}</b><small>Space ${fmtN(space)} mm · item ${fmtN(d)} mm</small></div><b class="mono ${gap < 10 ? 'warn' : ''}">${gap >= 0 ? fmtN(gap) + ' mm spare' : fmtN(-gap) + ' mm too big'}</b></div>`; }).join('')) : ''}
   ${sec('Photo', `${i.image_asset_id ? `<div class="thumbs" style="margin-bottom:10px"><img data-asset="${i.image_asset_id}" alt=""></div>` : ''}${uploadBtn('item-img', i.id, i.image_asset_id ? 'Change photo' : 'Add photo')}`)}
+  ${sec('Options to compare', alternativesBlock(i))}
+  ${sec('Receipt and warranty', docsList(db.all('documents', d => d.item_id === i.id)) + `<div class="acts" style="justify-content:flex-start"><button class="btn sm" data-act="got-details" data-id="${i.id}">${['delivered', 'installed'].includes(i.status) ? 'Add price paid, receipt or warranty' : 'Got it: add price and receipt'}</button></div>`)}
+  ${sec('Comments', commentsBox('item', i.id))}
   <div class="acts sec" style="justify-content:flex-start"><button class="btn sm danger" data-act="del" data-t="items" data-id="${i.id}" data-back="${p ? `#/project/${p.id}/shopping` : '#/shop'}" data-l="Item deleted">${ico('trash', 16)}Delete item</button></div>`;
   return { html, section: 'shop', narrow: true };
 };
@@ -1703,7 +2021,10 @@ ACT.shopconsider = () => { setPref('shopconsider', viewPref('shopconsider', '0')
 VIEWS.house = () => {
   const spaces = db.all('spaces').sort(by('sort')).sort(by('name'));
   const paints = db.all('finishes', f => f.kind === 'paint'); const toM = db.all('measurements', m => m.value == null).length; const inbox = db.all('tasks', t => t.in_inbox && t.status !== 'done').length;
-  const tiles = [['#/paint', 'paint', 'Paint', `${paints.length} colours`], ['#/measure', 'ruler', 'Measurements', toM ? `${toM} to measure` : 'All measured'], ['#/inbox', 'inbox', 'Inbox', inbox ? `${inbox} to sort` : 'Empty'], ['#/calendar', 'cal', 'Calendar', ''], ['#/timeline', 'gantt', 'Timeline', ''], ['#/search', 'search', 'Search', ''], ['#/settings', 'gear', 'Settings', '']];
+  const care = db.all('recurring_tasks', r => r.next_due && r.next_due <= today()).length; const exp = db.all('documents', d => d.expires_on && d.expires_on >= today() && d.expires_on <= addDays(today(), 90)).length + db.all('items', i => i.warranty_until && i.warranty_until >= today() && i.warranty_until <= addDays(today(), 90)).length;
+  const tiles = [['#/paint', 'paint', 'Paint', `${paints.length} colours`], ['#/measure', 'ruler', 'Measurements', toM ? `${toM} to measure` : 'All measured'], ['#/inbox', 'inbox', 'Inbox', inbox ? `${inbox} to sort` : 'Empty'],
+    ['#/money', 'shop', 'Money', ''], ['#/contacts', 'note', 'Trades & suppliers', `${db.all('contacts').length} saved`], ['#/documents', 'inbox', 'Receipts & warranties', exp ? `${exp} expiring soon` : ''], ['#/homecare', 'house', 'Home care', care ? `${care} due` : ''],
+    ['#/calendar', 'cal', 'Calendar', ''], ['#/timeline', 'gantt', 'Timeline', ''], ['#/search', 'search', 'Search', ''], ['#/settings', 'gear', 'Settings', '']];
   const html = ph(esc(S.household.name || 'Our house'), { label: 'House', sync: true }) +
     `<div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">${tiles.map(([h, i, l, s]) => `<a class="card pad" href="${h}" style="text-decoration:none;display:flex;gap:12px;align-items:center">${ico(i, 22)}<div><b style="font-weight:600">${l}</b>${s ? `<p class="tiny muted">${esc(s)}</p>` : ''}</div></a>`).join('')}</div>` +
     sec('Rooms and areas', `<div class="cards">${spaces.map(s => { const jobs = db.all('paint_jobs', j => j.space_id === s.id); const sw = [...new Set(jobs.map(j => db.get('finishes', j.finish_id)?.hex).filter(Boolean))]; const np = db.all('project_spaces', l => l.space_id === s.id).filter(l => { const p = db.get('projects', l.project_id); return p && !['done', 'archived'].includes(p.status); }).length;
@@ -1750,7 +2071,7 @@ VIEWS.paint = () => {
   return { html, section: 'house' };
 };
 ACT['paint-new'] = el => {
-  openSheet(sheetHead('Add paint') + `<form data-submit="paint-new" data-then="${attr(el.dataset.then || '')}">
+  openSheet(sheetHead('Add paint') + `<form data-submit="paint-new" data-then="${attr(el.dataset.then || '')}" data-p="${attr(el.dataset.p || '')}" data-s="${attr(el.dataset.s || '')}">
     <div class="grid2"><label class="f"><span>Brand</span><input name="brand" placeholder="Dulux" list="brands"></label><label class="f"><span>Range</span><input name="product_range" placeholder="Wash &amp; Wear"></label></div>
     <datalist id="brands">${['Dulux', 'Taubmans', 'Haymes', 'Wattyl', 'British Paints', 'Porter\'s Paints', 'Resene', 'Bristol'].map(b => `<option value="${b}">`).join('')}</datalist>
     <div class="grid2"><label class="f"><span>Colour name</span><input name="name" required placeholder="Lexicon Quarter" data-autofocus></label><label class="f"><span>Colour code</span><input name="code" placeholder="PW1H9" class="mono"></label></div>
@@ -1758,7 +2079,7 @@ ACT['paint-new'] = el => {
     <label class="f"><span>Type</span><select name="product_type"><option value="">Choose</option>${PAINT_TYPES.map(t => `<option>${t}</option>`).join('')}</select></label>
     <div class="acts"><button type="button" class="btn ghost" data-act="sheet-close">Cancel</button><button class="btn pri">Save paint</button></div></form>`);
 };
-SUBMIT['paint-new'] = (f, fd) => { const name = (fd.get('name') || '').trim(); if (!name) return; const row = { kind: 'paint' }; for (const k of ['brand', 'product_range', 'name', 'code', 'sheen', 'hex', 'product_type']) row[k] = (fd.get(k) || '').trim() || null; row.base = 'water'; const p = db.insert('finishes', row); closeSheet(); if (f.dataset.then === 'job') ACT['pj-new']({ dataset: { f: p.id } }); else go('#/paint/' + p.id); };
+SUBMIT['paint-new'] = (f, fd) => { const name = (fd.get('name') || '').trim(); if (!name) return; const row = { kind: 'paint' }; for (const k of ['brand', 'product_range', 'name', 'code', 'sheen', 'hex', 'product_type']) row[k] = (fd.get(k) || '').trim() || null; row.base = 'water'; const p = db.insert('finishes', row); closeSheet(); if (f.dataset.then === 'job') ACT['pj-new']({ dataset: { f: p.id, p: f.dataset.p || '', s: f.dataset.s || '' } }); else go('#/paint/' + p.id); };
 VIEWS.paintdetail = id => {
   const f = db.get('finishes', id); if (!f) return VIEWS.notfound(); const jobs = db.all('paint_jobs', j => j.finish_id === id);
   const html = `<a class="back" href="#/paint">${ico('back', 16)}Paint</a>
@@ -1778,7 +2099,7 @@ const paintList = VIEWS.paint; VIEWS.paint = id => id ? VIEWS.paintdetail(id) : 
 ACT['pj-new'] = el => {
   const d = el.dataset; const pd = setting('paint_defaults', DEFAULT_SETTINGS().paint_defaults);
   const f = d.f || (db.all('finishes', x => x.kind === 'paint')[0] || {}).id;
-  if (!f) { toast('Add a paint first'); ACT['paint-new']({ dataset: { then: 'job' } }); return; }
+  if (!f) { toast('Add a paint first'); ACT['paint-new']({ dataset: { then: 'job', p: d.p || '', s: d.s || '' } }); return; }
   const p = d.p ? db.get('projects', d.p) : null; const sp = d.s || (p ? (projectSpaces(p.id)[0] || {}).id : null);
   const j = db.insert('paint_jobs', { finish_id: f, project_id: d.p || null, space_id: sp || null, surface: 'walls', coats: pd.coats || 2, coverage_m2_per_l: pd.coverage_m2_per_l || 14, status: 'planned' });
   const s = sp && db.get('spaces', sp); const wa = wallArea(s); if (wa) db.update('paint_jobs', j.id, { area_m2: wa });
@@ -1787,14 +2108,15 @@ ACT['pj-new'] = el => {
 ACT['pj-open'] = el => {
   const id = el.dataset.id; const pd = setting('paint_defaults', DEFAULT_SETTINGS().paint_defaults);
   openSheet(() => { const j = db.get('paint_jobs', id); if (!j) return null; const f = db.get('finishes', j.finish_id); const s = j.space_id && db.get('spaces', j.space_id);
-    const L = litresNeeded(j); const combo = tinCombo(L, pd.tin_sizes_l); const auto = s ? (j.surface === 'ceiling' ? ceilingArea(s) : ['walls'].includes(j.surface) ? wallArea(s) : null) : null;
+    const L = litresNeeded(j); const combo = tinCombo(Math.max(0, (L || 0) - (Number(f && f.leftover_l) || 0)), pd.tin_sizes_l); const auto = s ? (j.surface === 'ceiling' ? ceilingArea(s) : ['walls'].includes(j.surface) ? wallArea(s) : null) : null;
     return sheetHead('Paint job', `<a class="btn sm" href="#/paint/${j.finish_id}" data-act="sheet-close-go" data-h="#/paint/${j.finish_id}">Paint</a>`) + `
     <div style="display:flex;gap:12px;align-items:center;margin-bottom:14px"><span style="width:44px;height:44px;background:${attr(f?.hex || '#ccc')};border-radius:1px;flex:none"></span><div><b>${esc(f ? f.name : '')}</b><p class="tiny muted">${esc(f ? [f.brand, lbl(SHEENS, f.sheen)].filter(Boolean).join(' · ') : '')}</p></div></div>
     <div class="grid2">${fSel('paint_jobs', j, 'finish_id', 'Paint', paintOpts(), { blank: false })}${fSel('paint_jobs', j, 'primer_finish_id', 'Primer / undercoat', paintOpts())}
     ${fSel('paint_jobs', j, 'space_id', 'Room', spaceOpts())}${fSel('paint_jobs', j, 'surface', 'Surface', SURFACES, { blank: false })}
     ${fNum('paint_jobs', j, 'area_m2', 'Area (m²)')}<div class="f"><span>&nbsp;</span>${auto ? `<button class="btn sm" data-act="pj-area" data-id="${j.id}" data-v="${auto}" style="min-height:44px">Use room: ${fmtN(auto, 1)} m²</button>` : '<p class="tiny muted" style="padding-top:12px">Add room size to calculate</p>'}</div>
     ${fNum('paint_jobs', j, 'coats', 'Coats', { int: true })}${fNum('paint_jobs', j, 'coverage_m2_per_l', 'Coverage (m² per L)')}</div>
-    <div class="calc" style="margin-bottom:14px"><p class="lbl">Litres needed</p><p class="big">${L ? fmtN(L, 1) + ' L' : '...'}</p>${combo.length ? `<p class="mono small" style="margin-top:4px">Buy ${tinText(combo)}</p>` : ''}<p class="tiny muted" style="margin-top:6px">Area × coats ÷ coverage. Check the tin for its coverage rate.</p></div>
+    ${f && Number(f.leftover_l) > 0 ? `<div class="okbox">You have <b>${fmtN(f.leftover_l, 1)} L</b> of this paint left${f.leftover ? ` (${esc(f.leftover)})` : ''}. It's taken off what to buy.</div>` : ''}
+    <div class="calc" style="margin-bottom:14px"><p class="lbl">Litres needed</p><p class="big">${L ? fmtN(L, 1) + ' L' : '...'}</p>${combo.length ? `<p class="mono small" style="margin-top:4px">Buy ${tinText(combo)}</p>` : (L && f && Number(f.leftover_l) >= L ? '<p class="mono small" style="margin-top:4px">Nothing to buy: the leftover covers it</p>' : '')}<p class="tiny muted" style="margin-top:6px">Area × coats ÷ coverage. Check the tin for its coverage rate.</p></div>
     <div class="grid2">${fNum('paint_jobs', j, 'litres_bought', 'Litres bought')}${fText('paint_jobs', j, 'tins', 'Tins', { ph: combo.length ? tinText(combo) : '2 × 4 L' })}
     ${fSel('paint_jobs', j, 'status', 'Status', PJ_STATUS, { blank: false })}${fDate('paint_jobs', j, 'applied_on', 'Painted on')}
     ${fSel('paint_jobs', j, 'project_id', 'Project', projectOpts(), { blank: 'No project' })}</div>
@@ -1803,12 +2125,7 @@ ACT['pj-open'] = el => {
 };
 ACT['sheet-close-go'] = el => { closeSheet(); go(el.dataset.h); };
 ACT['pj-area'] = el => db.update('paint_jobs', el.dataset.id, { area_m2: Number(el.dataset.v) });
-ACT['pj-shop'] = el => {
-  const j = db.get('paint_jobs', el.dataset.id); const f = db.get('finishes', j.finish_id); const pd = setting('paint_defaults', DEFAULT_SETTINGS().paint_defaults);
-  const combo = tinCombo(litresNeeded(j), pd.tin_sizes_l); const sp = j.space_id && db.get('spaces', j.space_id);
-  for (const c of combo) db.insert('items', { project_id: j.project_id || null, name: `${[f.brand, f.product_range].filter(Boolean).join(' ')} ${f.name}${f.sheen ? ' ' + lbl(SHEENS, f.sheen) : ''} ${fmtN(c.size, 1)} L`.trim(), qty: c.n, unit: 'tin', status: 'decided', finish_id: f.id, store: f.supplier_text && setting('stores', []).find(s => f.supplier_text.toLowerCase().includes(s.toLowerCase())) || 'Bunnings', notes: sp ? `For ${sp.name} ${lbl(SURFACES, j.surface).toLowerCase()}` : null });
-  db.update('paint_jobs', j.id, { tins: tinText(combo) }); toast('Tins added to the shopping list');
-};
+ACT['pj-shop'] = el => { const j = db.get('paint_jobs', el.dataset.id); const n = addTinsToShop(j); toast(n ? 'Tins are on the Shop list' : 'Nothing to buy'); };
 
 /* ===== Measurements ===== */
 VIEWS.measure = () => {
@@ -1918,7 +2235,7 @@ VIEWS.timeline = () => {
   <div class="segs" style="margin-top:12px;gap:20px"><span class="lg"><span style="width:10px;height:10px;background:var(--ink);transform:rotate(45deg)"></span>Milestone</span><span class="lg"><span style="width:10px;height:10px;background:var(--warn);transform:rotate(45deg)"></span>Deadline</span><span class="lg"><span style="width:0;height:14px;border-left:1.5px solid var(--warn)"></span>Today</span><span class="lg">Drag a bar to move it; drag its right end to change the length.</span></div>`
     : '<div class="card pad"><p class="h2s">Nothing on the timeline yet</p><p class="muted" style="margin-top:6px">Give a project start and finish dates, or schedule some of its tasks.</p></div>'}
   ${unsched.length ? sec('Unscheduled', `<div class="tray">${unsched.map(t => `<button data-act="tl-sched" data-id="${t.id}">${esc(t.title)}</button>`).join('')}</div>`, '<span class="tiny muted">Tap to schedule</span>') : ''}`;
-  VIEW_AFTER = root => { const gw = $('#gw', root); if (gw && !TL.scrolled) { gw.scrollLeft = Math.max(0, x(t0) - (NMW < 200 ? 16 : 120)); } setupGanttDrag(root); };
+  VIEW_AFTER = root => { const gw = $('#gw', root); if (gw) { gw.scrollLeft = TL.scroll != null && TL.zoom === zoom ? TL.scroll : Math.max(0, x(t0) - (NMW < 200 ? 16 : 120)); TL.zoom = zoom; gw.addEventListener('scroll', () => { TL.scroll = gw.scrollLeft; }, { passive: true }); } setupGanttDrag(root); };
   return { html, section: 'timeline' };
 };
 ACT['tl-zoom'] = el => { setPref('tlzoom', el.dataset.v); render(); };
@@ -1928,15 +2245,27 @@ ACT['tl-sched'] = el => { const id = el.dataset.id; openSheet(() => { const t = 
 function setupGanttDrag(root) {
   const g = $('.g', root); if (!g) return; const ppd = Number(g.dataset.ppd);
   $$('.gbar[data-drag]', root).forEach(bar => {
+    let active = false;
+    // On touch screens a bar only moves after a long press, so a normal swipe still scrolls the timeline.
+    bar.addEventListener('touchmove', e => { if (active) e.preventDefault(); }, { passive: false });
     bar.addEventListener('pointerdown', e => {
-      e.preventDefault(); const rect = bar.getBoundingClientRect(); const resize = e.clientX > rect.right - 12; const x0 = e.clientX; const left0 = bar.offsetLeft, w0 = bar.offsetWidth; let moved = 0;
-      bar.setPointerCapture(e.pointerId); bar.style.cursor = resize ? 'ew-resize' : 'grabbing';
-      const mv = ev => { const dx = ev.clientX - x0; moved = Math.round(dx / ppd); if (resize) bar.style.width = Math.max(ppd, w0 + moved * ppd) + 'px'; else bar.style.left = left0 + moved * ppd + 'px'; };
-      const up = () => { bar.removeEventListener('pointermove', mv); bar.removeEventListener('pointerup', up); bar.removeEventListener('pointercancel', up); bar.style.cursor = '';
-        if (!moved) { go(bar.dataset.drag === 'projects' ? '#/project/' + bar.dataset.id : '#/task/' + bar.dataset.id); return; }
+      const touch = e.pointerType === 'touch'; const rect = bar.getBoundingClientRect(); const resize = !touch && e.clientX > rect.right - 12;
+      const x0 = e.clientX, y0 = e.clientY; const left0 = bar.offsetLeft, w0 = bar.offsetWidth; let moved = 0, cancelled = false; active = !touch;
+      let timer = null; if (touch) timer = setTimeout(() => { active = true; bar.style.outline = '2px solid var(--warn)'; navigator.vibrate && navigator.vibrate(10); }, 420);
+      if (!touch) { e.preventDefault(); bar.setPointerCapture(e.pointerId); bar.style.cursor = resize ? 'ew-resize' : 'grabbing'; }
+      const mv = ev => {
+        if (!active) { if (Math.abs(ev.clientX - x0) > 8 || Math.abs(ev.clientY - y0) > 8) { cancelled = true; clearTimeout(timer); } return; }
+        const dx = ev.clientX - x0; moved = Math.round(dx / ppd); if (resize) bar.style.width = Math.max(ppd, w0 + moved * ppd) + 'px'; else bar.style.left = left0 + moved * ppd + 'px'; };
+      const up = ev => { clearTimeout(timer); bar.removeEventListener('pointermove', mv); bar.removeEventListener('pointerup', up); bar.removeEventListener('pointercancel', up); bar.style.cursor = ''; bar.style.outline = '';
+        const wasActive = active; active = false;
+        if (ev.type === 'pointercancel' || cancelled) return;
+        if (!moved) { if (!touch || !wasActive) go(bar.dataset.drag === 'projects' ? '#/project/' + bar.dataset.id : '#/task/' + bar.dataset.id); return; }
         const s = bar.dataset.s, en = bar.dataset.e; const patch = resize ? { start_date: s, end_date: addDays(en, moved) < s ? s : addDays(en, moved) } : { start_date: addDays(s, moved), end_date: addDays(en, moved) };
         const t = bar.dataset.drag; const r = db.get(t, bar.dataset.id); if (t === 'tasks' && !r.start_date && r.due_date) { patch.due_date = r.due_date; }
-        db.update(t, bar.dataset.id, patch); toast(`Moved to ${fmtRange(patch.start_date, patch.end_date)}`, () => db.update(t, r.id, { start_date: r.start_date, end_date: r.end_date })); };
+        db.update(t, bar.dataset.id, patch);
+        const deps = t === 'tasks' && !resize ? dependentsOf(r.id).filter(x => x.start_date && x.status !== 'done') : [];
+        toast(`Moved to ${fmtRange(patch.start_date, patch.end_date)}`, () => db.update(t, r.id, { start_date: r.start_date, end_date: r.end_date }),
+          deps.length ? { label: `Move ${deps.length} later task${deps.length > 1 ? 's' : ''} too`, fn: () => { shiftTasks(deps, moved); toast(`Moved ${deps.length} task${deps.length > 1 ? 's' : ''}`); } } : null); };
       bar.addEventListener('pointermove', mv); bar.addEventListener('pointerup', up); bar.addEventListener('pointercancel', up);
     });
   });
@@ -1968,6 +2297,7 @@ VIEWS.search = () => {
       ['Tasks', db.all('tasks', t => hit(t.title, t.notes)).map(t => taskRow(t))],
       ['Items', db.all('items', i => hit(i.name, i.sku, i.store, i.notes)).map(i => itemRow(i, { showProject: true, showStatus: true }))],
       ['Paint', db.all('finishes', f => hit(f.name, f.brand, f.code, f.product_range)).map(f => `<a class="row" href="#/paint/${f.id}"><span class="swa" style="background:${attr(f.hex || '#ccc')}"></span><div class="t"><b>${esc(f.name)}</b><small>${esc([f.brand, f.code, lbl(SHEENS, f.sheen)].filter(Boolean).join(' · '))}</small></div></a>`)],
+      ['Trades & suppliers', db.all('contacts', c => hit(c.name, c.business, c.trade, c.notes)).map(c => contactRow(c))],
       ['Rooms', db.all('spaces', s => hit(s.name, s.notes)).map(s => `<a class="row" href="#/space/${s.id}"><div class="t"><b>${esc(s.name)}</b><small>${esc(s.level || '')}</small></div></a>`)],
       ['Measurements', db.all('measurements', m => hit(m.label, m.group_name, m.notes)).map(m => mRow(m, { showSpace: true, showProject: true }))],
     ].filter(g => g[1].length);
@@ -1985,14 +2315,17 @@ document.addEventListener('input', debounce(e => { if (e.target.closest && e.tar
 VIEWS.settings = () => {
   const me = member(S.user.id) || { display_name: 'Me' }; const st = syncState(); const c = cfg();
   const pd = setting('paint_defaults', DEFAULT_SETTINGS().paint_defaults); const sk = setting('skirting_defaults', DEFAULT_SETTINGS().skirting_defaults);
-  const tokens = db.all('capture_tokens', t => !t.revoked_at && t.user_id === S.user.id);
+  const tokens = db.all('capture_tokens', t => !t.revoked_at && t.user_id === S.user.id && (t.purpose || 'capture') === 'capture');
+  const feeds = db.all('capture_tokens', t => !t.revoked_at && t.user_id === S.user.id && t.purpose === 'calendar');
+  const attention = S.meta.attention || [];
   const errs = S.meta.syncErrors || []; const theme = localStorage.getItem('hp.theme') || 'system';
   const html = ph('Settings', { back: '#/house', backLabel: 'House' }) +
   sec('You', `<div class="grid2"><label class="f"><span>Your name</span><input class="in" data-ch="me-name" value="${attr(me.display_name)}"></label><label class="f"><span>Theme</span><select data-ch="theme">${[['system', 'Match phone'], ['day', 'Day'], ['evening', 'Evening']].map(([v, l]) => `<option value="${v}" ${theme === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label></div>
     ${S.mode === 'cloud' ? `<p class="small muted">Signed in as ${esc(S.user.email)}</p><div class="acts" style="justify-content:flex-start"><button class="btn sm" data-act="signout">Sign out</button></div>` : ''}`) +
-  sec('House', `<div class="grid2"><label class="f"><span>Name</span><input class="in" data-ch="hh" data-k="name" value="${attr(S.household.name || '')}"></label><label class="f"><span>Year built (for asbestos cautions)</span><input class="in mono" data-ch="hh" data-k="year_built" inputmode="numeric" value="${attr(S.household.year_built || '')}" placeholder="e.g. 1965"></label></div>
+  sec('House', `<div class="grid2"><label class="f"><span>Name</span><input class="in" data-ch="hh" data-k="name" value="${attr(S.household.name || '')}"></label><label class="f"><span>Year built (for lead and asbestos cautions)</span><input class="in mono" data-ch="hh" data-k="year_built" inputmode="numeric" value="${attr(S.household.year_built || '')}" placeholder="e.g. 1965"></label></div>
     <p class="lbl" style="margin:4px 0 8px">People</p><div class="list">${S.members.map((m, i) => `<div class="row" style="min-height:48px"><span class="who" style="background:${personColour(m, i)}">${esc(initial(m))}</span><div class="t"><b>${esc(m.display_name)}</b><small>${m.role === 'owner' ? 'Owner' : 'Member'}</small></div></div>`).join('')}</div>
     ${S.mode === 'cloud' ? `<form data-submit="invite" style="display:flex;gap:8px;margin-top:10px"><input class="in" type="email" name="email" placeholder="Partner's email" required><input class="in" name="name" placeholder="Their name" style="max-width:160px"><button class="btn sm" style="min-height:44px">Invite</button></form><p class="hint" style="margin-top:8px">Create their login in Supabase first (Authentication → Users → Add user). When they sign in here they join this house automatically.</p>` : ''}`) +
+  (attention.length ? sec(`Changes that didn't sync <span class="mono">${attention.length}</span>`, `<p class="small" style="margin-bottom:8px">The server refused these. Retry once you've fixed the cause, or Discard to go back to what the server has.</p>${attention.map((a, i) => `<div class="row" style="min-height:56px"><div class="t"><b style="font-size:14px">${esc(a.op.kind === 'upload' ? 'Photo upload' : (a.op.kind === 'upsert' ? 'New ' : 'Change to ') + a.op.table.replace(/_/g, ' '))}${a.op.data && (a.op.data.title || a.op.data.name || a.op.data.label) ? ': ' + esc(a.op.data.title || a.op.data.name || a.op.data.label) : ''}</b><small>${esc(a.message)} · ${ago(a.at)}</small></div><div class="r"><button class="btn sm" data-act="att-retry" data-i="${i}">Retry</button><button class="btn sm ghost danger" data-act="att-discard" data-i="${i}">Discard</button></div></div>`).join('')}`) : '') +
   sec('Sync', `<p><span class="sync ${st.cls}"><span class="dot"></span>${esc(st.text)}</span></p>
     ${S.mode === 'cloud' ? `<p class="small muted" style="margin-top:8px">Connected to ${esc(domainOf(c.url))}. ${S.syncError ? `<span class="warn">Last error: ${esc(S.syncError)}</span>` : ''}</p><div class="acts" style="justify-content:flex-start"><button class="btn sm" data-act="sync-now">Sync now</button></div>${errs.length ? `<details style="margin-top:10px"><summary class="small">Changes the server rejected (${errs.length})</summary>${errs.map(e => `<p class="tiny mono muted">${esc(e.at.slice(0, 16))} ${esc(e.table)}: ${esc(e.message)}</p>`).join('')}</details>` : ''}`
     : `<p class="small muted" style="margin-top:8px">Data is on this device only. Connect Supabase to share with your partner.</p><div class="acts" style="justify-content:flex-start"><button class="btn sm pri" data-act="go-connect">Connect Supabase</button></div>`}`) +
@@ -2000,13 +2333,17 @@ VIEWS.settings = () => {
     ${tokens.map(t => `<div class="row" style="min-height:48px"><div class="t"><b>${esc(t.label)}</b><small>Created ${fmtDate(isoDay(t.created_at))}${t.last_used_at ? ' · last used ' + ago(t.last_used_at) : ''}</small></div><button class="btn sm danger" data-act="token-revoke" data-id="${t.id}">Revoke</button></div>`).join('')}
     <div id="newtoken"></div><div class="acts" style="justify-content:flex-start"><button class="btn sm" data-act="token-new">Create a capture code</button></div>
     <p class="hint" style="margin-top:8px">Capture endpoint: <span class="mono">${esc(c.url.replace(/\/$/, ''))}/functions/v1/capture</span></p>`) : '') +
+  (S.mode === 'cloud' ? sec('Calendar feed', `<p class="small" style="margin-bottom:10px">Puts scheduled jobs, trade bookings, deliveries, home care and quote expiry dates into your phone's own calendar, with its normal reminders. Each of you makes your own link. Needs the <b>calendar</b> function deployed (see README).</p>
+    ${feeds.map(t => `<div class="row" style="min-height:48px"><div class="t"><b>Calendar link</b><small>Created ${fmtDate(isoDay(t.created_at))}${t.last_used_at ? ' · last read ' + ago(t.last_used_at) : ''}</small></div><button class="btn sm danger" data-act="token-revoke" data-id="${t.id}">Turn off</button></div>`).join('')}
+    <div id="newfeed"></div><div class="acts" style="justify-content:flex-start"><button class="btn sm" data-act="feed-new">${feeds.length ? 'Make a new link' : 'Make my calendar link'}</button></div>`) : '') +
   sec('Shopping', `<label class="f"><span>Stores (one per line)</span><textarea data-ch="stores">${esc(setting('stores', DEFAULT_SETTINGS().stores).join('\n'))}</textarea></label>`) +
   sec('Calculators', `<div class="grid2"><label class="f"><span>Paint coverage (m² per L)</span><input class="in mono" data-ch="pd" data-k="coverage_m2_per_l" value="${attr(pd.coverage_m2_per_l)}" inputmode="decimal"></label><label class="f"><span>Default coats</span><input class="in mono" data-ch="pd" data-k="coats" value="${attr(pd.coats)}" inputmode="numeric"></label>
     <label class="f"><span>Tin sizes (L, comma separated)</span><input class="in mono" data-ch="pd" data-k="tin_sizes_l" value="${attr((pd.tin_sizes_l || []).join(', '))}"></label><div></div>
     <label class="f"><span>Skirting stock length (m)</span><input class="in mono" data-ch="sk" data-k="stock_length_m" value="${attr(sk.stock_length_m)}" inputmode="decimal"></label><label class="f"><span>Skirting waste (%)</span><input class="in mono" data-ch="sk" data-k="waste_pct" value="${attr(sk.waste_pct)}" inputmode="numeric"></label>
     <label class="f"><span>Projects in progress at once (soft limit)</span><input class="in mono" data-ch="wip" value="${attr(setting('wip_limit', 3))}" inputmode="numeric"></label></div>`) +
-  sec('Backup', `<p class="small" style="margin-bottom:10px">Export everything as a file. Import merges a file into this house (use it to move from "this device only" to Supabase).</p>
-    <div class="segs"><button class="btn sm" data-act="export" data-photos="0">Export data</button><button class="btn sm" data-act="export" data-photos="1">Export with photos</button><label class="btn sm">Import file<input type="file" accept="application/json,.json" class="sr" data-ch="import"></label></div>`) +
+  sec('Backup', `<p class="small" style="margin-bottom:10px">Export everything as a file; do this about once a month. Import merges a file into this house (also how you move from "this device only" to Supabase).</p>
+    <p class="small ${!S.meta.lastExport || (Date.now() - new Date(S.meta.lastExport)) > 30 * 86400000 ? 'warn' : 'muted'}" style="margin-bottom:10px">Last export from this phone: ${S.meta.lastExport ? fmtDate(isoDay(S.meta.lastExport)) + ' (' + ago(S.meta.lastExport) + ')' : 'never'}</p>
+    <div class="segs"><button class="btn sm" data-act="export" data-photos="0">Export data (.json)</button><button class="btn sm" data-act="export" data-photos="1">Export with photos (.zip)</button><label class="btn sm">Import file<input type="file" accept="application/json,.json,application/zip,.zip" class="sr" data-ch="import"></label></div>`) +
   sec('About', `<p class="small muted">${esc(CONFIG.appName)} pilot v${APP_VERSION}. No AI features: everything automatic is plain rules and arithmetic.</p>
     <div class="acts" style="justify-content:flex-start"><button class="btn sm danger" data-act="wipe">Clear this device</button></div>`);
   return { html, section: 'settings', narrow: true };
@@ -2025,12 +2362,56 @@ ACT['sync-now'] = () => { syncNow().then(() => toast(S.syncError ? 'Sync failed:
 ACT.signout = async () => { if (!confirm('Sign out on this device? Unsynced changes stay on the device until you sign in again.')) return; await S.sb.auth.signOut(); S.household = null; render(); };
 ACT.wipe = async () => { if (!confirm('Remove all house data from this device? Anything synced to Supabase stays there.')) return; if (S.sb) await S.sb.auth.signOut(); await wipeLocal(); localStorage.removeItem('hp.mode'); location.reload(); };
 ACT['go-connect'] = () => { S.household = null; S.gate = 'connect'; render(); };
-ACT['token-new'] = async () => { const tok = randToken(); const h = await sha256hex(tok); db.insert('capture_tokens', { user_id: S.user.id, label: 'iPhone Shortcut', token_hash: h });
+ACT['att-retry'] = el => retryAttention(Number(el.dataset.i));
+ACT['att-discard'] = el => { if (confirm('Discard this change? The server\'s version will be restored on this phone.')) discardAttention(Number(el.dataset.i)); };
+ACT['feed-new'] = async () => { const tok = randToken(); const h = await sha256hex(tok); db.insert('capture_tokens', { user_id: S.user.id, label: 'Calendar feed', token_hash: h, purpose: 'calendar' });
+  const base = cfg().url.replace(/\/$/, '') + '/functions/v1/calendar?token=' + encodeURIComponent(tok); const webcal = base.replace(/^https:/, 'webcal:');
+  const box = $('#newfeed'); if (box) box.innerHTML = `<div class="okbox"><p class="small" style="margin-bottom:8px"><b>Your calendar link.</b> It's only shown once. Anyone with it can see your house calendar, so don't share it.</p><div class="code">${esc(base)}</div>
+    <div class="acts" style="justify-content:flex-start"><a class="btn sm pri" href="${attr(webcal)}">Add to iPhone calendar</a><button class="btn sm" data-act="copy" data-v="${attr(base)}">Copy link</button></div>
+    <p class="tiny muted" style="margin-top:8px"><b>iPhone:</b> tap Add, then Subscribe. <b>Android / Google Calendar:</b> copy the link, then on a computer open calendar.google.com → Other calendars → + → From URL → paste. Google refreshes subscribed calendars every few hours, not instantly.</p></div>`; };
+ACT['token-new'] = async () => { const tok = randToken(); const h = await sha256hex(tok); db.insert('capture_tokens', { user_id: S.user.id, label: 'iPhone Shortcut', token_hash: h, purpose: 'capture' });
   const box = $('#newtoken'); if (box) box.innerHTML = `<div class="okbox"><p class="small" style="margin-bottom:6px"><b>Your capture code.</b> Copy it into the Shortcut now; it won't be shown again.</p><div class="code">${esc(tok)}</div><div class="acts" style="justify-content:flex-start"><button class="btn sm" data-act="copy" data-v="${attr(tok)}">Copy</button></div></div>`; };
 ACT['token-revoke'] = el => { if (confirm('Revoke this code? The Shortcut using it will stop working.')) db.update('capture_tokens', el.dataset.id, { revoked_at: nowIso() }); };
 ACT.copy = async el => { try { await navigator.clipboard.writeText(el.dataset.v); toast('Copied'); } catch { toast('Select and copy the code'); } };
-ACT.export = async el => { const data = await exportData(el.dataset.photos === '1'); const blob = new Blob([JSON.stringify(data)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `house-projects-${today()}.json`; document.body.appendChild(a); a.click(); a.remove(); };
-CHANGE.import = async el => { const f = el.files && el.files[0]; el.value = ''; if (!f) return; try { const data = JSON.parse(await f.text()); if (!confirm(`Import ${Object.values(data.tables || {}).reduce((s, l) => s + l.length, 0)} records into ${S.household.name || 'this house'}?`)) return; const n = await importData(data); toast(`Imported ${n} records`); } catch (e) { toast(e.message || 'Import failed'); } };
+ACT.export = async el => {
+  const photos = el.dataset.photos === '1'; const data = await exportData(false); let blob, name;
+  if (photos) { // a zip: data.json plus every photo and file stored on this phone
+    const files = [{ name: 'data.json', data: new TextEncoder().encode(JSON.stringify(data)) }];
+    for (const [k, b] of await IDB.all('blobs')) files.push({ name: 'files/' + k, data: new Uint8Array(await b.arrayBuffer()) });
+    blob = makeZip(files); name = `house-projects-${today()}.zip`;
+    if (S.mode === 'cloud') toast('Photos not yet opened on this phone aren\'t in the zip; they stay safe in Supabase');
+  } else { blob = new Blob([JSON.stringify(data)], { type: 'application/json' }); name = `house-projects-${today()}.json`; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); render();
+};
+/* Minimal zip writer/reader (stored, no compression: photos are already compressed). */
+const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = d => { let c = 0xFFFFFFFF; for (let i = 0; i < d.length; i++) c = CRC_T[(c ^ d[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+function makeZip(files) {
+  const parts = [], central = []; let off = 0; const enc = new TextEncoder();
+  for (const f of files) {
+    const nm = enc.encode(f.name), crc = crc32(f.data), h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(8, 0, true); h.setUint32(14, crc, true); h.setUint32(18, f.data.length, true); h.setUint32(22, f.data.length, true); h.setUint16(26, nm.length, true);
+    parts.push(h, nm, f.data);
+    const c = new DataView(new ArrayBuffer(46)); c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint32(16, crc, true); c.setUint32(20, f.data.length, true); c.setUint32(24, f.data.length, true); c.setUint16(28, nm.length, true); c.setUint32(42, off, true);
+    central.push(c, nm); off += 30 + nm.length + f.data.length;
+  }
+  const csize = central.reduce((s, p) => s + p.byteLength, 0); const e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, csize, true); e.setUint32(16, off, true);
+  return new Blob([...parts, ...central, e], { type: 'application/zip' });
+}
+function readZip(buf) {
+  const v = new DataView(buf); let e = buf.byteLength - 22; while (e >= 0 && v.getUint32(e, true) !== 0x06054b50) e--; if (e < 0) throw new Error('That zip file looks damaged');
+  const n = v.getUint16(e + 10, true); let p = v.getUint32(e + 16, true); const out = {}; const dec = new TextDecoder();
+  for (let i = 0; i < n; i++) {
+    const method = v.getUint16(p + 10, true), size = v.getUint32(p + 20, true), nl = v.getUint16(p + 28, true), el = v.getUint16(p + 30, true), cl = v.getUint16(p + 32, true), lo = v.getUint32(p + 42, true);
+    const name = dec.decode(new Uint8Array(buf, p + 46, nl)); if (method !== 0) throw new Error('Only zips exported from this app can be imported');
+    const ln = v.getUint16(lo + 26, true), le = v.getUint16(lo + 28, true); out[name] = new Uint8Array(buf, lo + 30 + ln + le, size); p += 46 + nl + el + cl;
+  }
+  return out;
+}
+CHANGE.import = async el => { const f = el.files && el.files[0]; el.value = ''; if (!f) return; try { let data;
+  if (/\.zip$/i.test(f.name) || f.type === 'application/zip') { const z = readZip(await f.arrayBuffer()); data = JSON.parse(new TextDecoder().decode(z['data.json'])); data.blobs = {}; for (const k in z) if (k.startsWith('files/')) data.blobs[k.slice(6)] = new Blob([z[k]]); }
+  else data = JSON.parse(await f.text()); if (!confirm(`Import ${Object.values(data.tables || {}).reduce((s, l) => s + l.length, 0)} records into ${S.household.name || 'this house'}?`)) return; const n = await importData(data); toast(`Imported ${n} records`); } catch (e) { toast(e.message || 'Import failed'); } };
 function applyTheme() { const t = localStorage.getItem('hp.theme') || 'system'; const dark = t === 'evening' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches); document.documentElement.dataset.theme = dark ? 'evening' : ''; $('meta[name=theme-color]')?.setAttribute('content', dark ? '#1C1A16' : '#F3EEE5'); }
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', applyTheme);
 
@@ -2038,7 +2419,8 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', applyThe
 const CAPTURE = { text: '', project: '', photos: [], hex: null };
 ACT.capture = (el, ev, pre) => {
   CAPTURE.text = pre?.text || ''; CAPTURE.photos = []; CAPTURE.hex = null;
-  CAPTURE.project = pre?.project ?? (ROUTE.name === 'project' ? ROUTE.params[0] : (localStorage.getItem('hp.lastproj') || ''));
+  // Goes to the Inbox unless you're on a project's page, so nothing lands in the wrong project by accident.
+  CAPTURE.project = pre?.project ?? (ROUTE.name === 'project' ? ROUTE.params[0] : '');
   if (CAPTURE.project && !db.get('projects', CAPTURE.project)) CAPTURE.project = '';
   openSheet(() => {
     const p = parseCapture(CAPTURE.text);
@@ -2143,10 +2525,364 @@ async function boot() {
   } else { S.gate = 'welcome'; }
   if (S.household && (!location.hash || location.hash === '#')) location.hash = '#/today';
   render(); handleIncomingShare();
+  if (S.household) setTimeout(() => { try { autoArchive(); } catch { } }, S.mode === 'cloud' ? 8000 : 500);
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('./sw.js').catch(() => { });
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { });
 }
 document.addEventListener('DOMContentLoaded', boot);
+
+/* ---------------- v0.2 features: comments, trades, quotes, payments, decisions,
+   documents, money, home care, before/after, plan dates ---------------- */
+
+/* ===== Comments ===== */
+function commentsBox(type, id) {
+  const list = db.all('comments', c => c.target_type === type && c.target_id === id).sort(by('created_at'));
+  return list.map(c => `<div class="cmt">${whoChip(c.created_by)}<div style="flex:1;min-width:0"><p>${esc(c.body)}</p><small class="tiny muted">${esc((member(c.created_by) || {}).display_name || '')} · ${ago(c.created_at)}</small></div>${c.created_by === S.user.id ? `<button class="iconbtn" data-act="cmt-del" data-id="${c.id}" aria-label="Delete comment">${ico('close', 16)}</button>` : ''}</div>`).join('') +
+    `<form data-submit="cmt" data-type="${type}" data-id="${id}" style="display:flex;gap:8px;margin-top:8px"><input class="in" name="body" placeholder="Add a comment" autocomplete="off" aria-label="Comment"><button class="btn sm" style="min-height:44px">Post</button></form>`;
+}
+function targetLabel(type, id) {
+  const r = { project: 'projects', task: 'tasks', item: 'items', moodboard_element: 'moodboard_elements', decision: 'decisions', quote: 'quotes' }[type];
+  const x = r && db.get(r, id); if (!x) return 'something';
+  return x.title || x.name || x.question || x.caption || (type === 'moodboard_element' ? 'a mood board pin' : type === 'quote' ? 'a quote' : 'something');
+}
+SUBMIT.cmt = (f, fd) => { const body = (fd.get('body') || '').trim(); if (!body) return; const { type, id } = f.dataset; db.insert('comments', { target_type: type, target_id: id, body }); logActivity('commented', type, id, `Commented on "${targetLabel(type, id)}"`); };
+ACT['cmt-del'] = el => softDelete('comments', el.dataset.id, 'Comment deleted');
+
+/* ===== Before and after ===== */
+function beforeAfter(p) {
+  const b = p.before_asset_id, a = p.after_asset_id;
+  const body = b && a ? `<div class="ba" data-ba><img data-asset="${b}" alt="Before"><div class="after" style="clip-path:inset(0 50% 0 0)"><img data-asset="${a}" alt="After"></div><span class="lbl2" style="right:8px">BEFORE</span><span class="lbl2" style="left:8px">AFTER</span><input type="range" min="0" max="100" value="50" data-ba-range aria-label="Slide between after and before"></div>`
+    : `<div class="thumbs">${b ? `<img data-asset="${b}" alt="Before">` : ''}${a ? `<img data-asset="${a}" alt="After">` : ''}</div>`;
+  return sec('Before and after', `${b || a ? body : '<p class="hint">Take a "before" photo now; add the "after" when it\'s done to get a slider.</p>'}<div class="segs" style="margin-top:10px">${uploadBtn('before', p.id, b ? 'Retake before' : 'Before photo', { capture: true })}${uploadBtn('after', p.id, a ? 'Retake after' : 'After photo', { capture: true })}</div>`);
+}
+document.addEventListener('input', e => { if (e.target.matches && e.target.matches('[data-ba-range]')) { const v = e.target.value; e.target.closest('.ba').querySelector('.after').style.clipPath = `inset(0 ${100 - v}% 0 0)`; } });
+
+/* ===== Trades & suppliers ===== */
+const TRADES = ['Electrician', 'Plumber', 'Painter', 'Tiler', 'Carpenter', 'Builder', 'Handyperson', 'Plasterer', 'Flooring', 'Cabinet maker', 'Air conditioning', 'Roofer', 'Landscaper', 'Gardener', 'Pest control', 'Cleaner', 'Supplier', 'Other'];
+const stars = n => n ? '★'.repeat(n) + '☆'.repeat(5 - n) : '';
+function contactRow(c) {
+  return `<div class="row" data-go="#/contact/${c.id}"><span class="fav">${esc((c.name || '?').charAt(0))}</span><div class="t"><a class="rl" href="#/contact/${c.id}"><b>${esc(c.name)}${c.business ? ' · ' + esc(c.business) : ''}</b></a><small>${esc([c.trade, c.phone].filter(Boolean).join(' · '))}${c.rating ? ` <span class="mono">${stars(c.rating)}</span>` : ''}${c.licence_status === 'current' ? ' · licence checked' : ''}</small></div>
+    <div class="r">${c.phone ? `<a class="iconbtn" href="tel:${attr(c.phone.replace(/[^\d+]/g, ''))}" aria-label="Call ${attr(c.name)}">${ico('open', 18)}</a>` : ''}</div></div>`;
+}
+VIEWS.contacts = () => {
+  const cs = db.all('contacts').sort(by('name')); const trades = [...new Set(cs.map(c => c.trade || 'Other'))].sort();
+  const html = ph('Trades & suppliers', { label: 'House', back: '#/house', backLabel: 'House', right: `<button class="btn pri sm" data-act="contact-new">${ico('plus', 16)}Add</button>` }) +
+    (cs.length ? trades.map(t => sec(esc(t), `<div class="list">${cs.filter(c => (c.trade || 'Other') === t).map(contactRow).join('')}</div>`)).join('') : '<p class="empty">No one saved yet. Add tradies and suppliers here, or from a Trade task.</p>');
+  return { html, section: 'house', narrow: true };
+};
+ACT['contact-new'] = el => {
+  const task = el.dataset.task || '';
+  openSheet(sheetHead('Add a tradie or supplier') + `<form data-submit="contact-new" data-task="${attr(task)}">
+    <div class="grid2"><label class="f"><span>Name</span><input name="name" required data-autofocus autocomplete="off"></label><label class="f"><span>Business</span><input name="business" autocomplete="off"></label></div>
+    <div class="grid2"><label class="f"><span>Trade</span><input name="trade" list="trades" placeholder="Electrician"></label><label class="f"><span>Phone</span><input name="phone" type="tel" inputmode="tel"></label></div>
+    <datalist id="trades">${TRADES.map(t => `<option value="${t}">`).join('')}</datalist>
+    <div class="grid2"><label class="f"><span>Email</span><input name="email" type="email" inputmode="email"></label><label class="f"><span>Licence number</span><input name="licence_no" class="mono"></label></div>
+    <div class="acts"><button type="button" class="btn ghost" data-act="sheet-close">Cancel</button><button class="btn pri">Save</button></div></form>`);
+};
+SUBMIT['contact-new'] = (f, fd) => {
+  const name = (fd.get('name') || '').trim(); if (!name) return; const row = {}; for (const k of ['name', 'business', 'trade', 'phone', 'email', 'licence_no']) row[k] = (fd.get(k) || '').trim() || null;
+  const c = db.insert('contacts', row); closeSheet();
+  if (f.dataset.task) { db.update('tasks', f.dataset.task, { contact_id: c.id }); toast(`${name} added to this job`); } else go('#/contact/' + c.id);
+};
+VIEWS.contact = id => {
+  const c = db.get('contacts', id); if (!c) return VIEWS.notfound();
+  const jobs = db.all('tasks', t => t.contact_id === id).sort(by(t => t.start_date || '9')); const quotes = db.all('quotes', q => q.contact_id === id);
+  const tel = c.phone ? c.phone.replace(/[^\d+]/g, '') : '';
+  const html = `<a class="back" href="#/contacts">${ico('back', 16)}Trades & suppliers</a>
+  <input class="ie title" style="margin-top:8px" ${bind('contacts', c.id, 'name')} value="${attr(c.name)}" aria-label="Name">
+  <p class="muted" style="margin:4px 0 14px">${esc([c.business, c.trade].filter(Boolean).join(' · '))}</p>
+  <div class="segs" style="margin-bottom:16px">${tel ? `<a class="btn pri sm" href="tel:${attr(tel)}">Call</a><a class="btn sm" href="sms:${attr(tel)}">Text</a>` : ''}${c.email ? `<a class="btn sm" href="mailto:${attr(c.email)}">Email</a>` : ''}${c.website ? `<a class="btn sm" href="${attr(safeUrl(c.website))}" target="_blank" rel="noopener">Website</a>` : ''}</div>
+  <div class="grid2" style="gap:0 16px">${fText('contacts', c, 'business', 'Business')}<label class="f"><span>Trade</span><input ${bind('contacts', c.id, 'trade')} value="${attr(c.trade || '')}" list="trades"></label><datalist id="trades">${TRADES.map(t => `<option value="${t}">`).join('')}</datalist>
+    ${fText('contacts', c, 'phone', 'Phone', { inputmode: 'tel' })}${fText('contacts', c, 'email', 'Email', { inputmode: 'email' })}${fText('contacts', c, 'website', 'Website', { inputmode: 'url' })}${fSel('contacts', c, 'rating', 'Our rating', [[5, '★★★★★ Great'], [4, '★★★★ Good'], [3, '★★★ OK'], [2, '★★ Poor'], [1, '★ Avoid']], { type: 'int' })}</div>
+  ${sec('Licence', `<div class="grid2" style="gap:0 16px">${fText('contacts', c, 'licence_no', 'Licence number')}${fSel('contacts', c, 'licence_status', 'Result', [['current', 'Current'], ['expired', 'Expired'], ['not_found', 'Not found'], ['not_required', 'Not required']])}${fDate('contacts', c, 'licence_checked_on', 'Checked on')}</div>
+    <div class="segs"><a class="btn sm" href="${LICENCE_CHECK_URL}" target="_blank" rel="noopener">Check on Service NSW</a><button class="btn sm" data-act="licence-ok" data-id="${c.id}">Mark checked today: current</button></div>
+    ${fArea('contacts', c, 'insurance_notes', 'Insurance (public liability, HBC certificate)')}`)}
+  ${fArea('contacts', c, 'notes', 'Notes')}
+  ${jobs.length ? sec('Jobs', `<div class="list">${jobs.map(t => taskRow(t)).join('')}</div>`) : ''}
+  ${quotes.length ? sec('Quotes', `<div class="list">${quotes.map(q => { const t = q.task_id && db.get('tasks', q.task_id); return `<a class="row" href="${t ? '#/task/' + t.id : '#/contact/' + c.id}"><div class="t"><b>${money(q.amount_inc_gst) || 'No amount'}</b><small>${esc([t && t.title, lbl(QUOTE_STATUS, q.status)].filter(Boolean).join(' · '))}</small></div></a>`; }).join('')}</div>`) : ''}
+  ${sec('Documents', docsList(db.all('documents', d => d.contact_id === id)) + docForm({ contact_id: id }))}
+  <div class="acts sec" style="justify-content:flex-start"><button class="btn sm danger" data-act="del" data-t="contacts" data-id="${c.id}" data-back="#/contacts" data-l="Contact deleted">${ico('trash', 16)}Delete</button></div>`;
+  return { html, section: 'house', narrow: true };
+};
+ACT['licence-ok'] = el => db.update('contacts', el.dataset.id, { licence_status: 'current', licence_checked_on: today() });
+
+/* ===== Trade jobs: contact, quotes, payments ===== */
+const QUOTE_STATUS = [['requested', 'Requested'], ['received', 'Received'], ['accepted', 'Accepted'], ['declined', 'Declined']];
+const PAY_KINDS = [['deposit', 'Deposit'], ['progress', 'Progress payment'], ['final', 'Final payment'], ['variation', 'Variation'], ['expense', 'Other expense']];
+function tradeBlock(t) {
+  const c = t.contact_id && db.get('contacts', t.contact_id); const rules = setting('nsw_rules', DEFAULT_SETTINGS().nsw_rules);
+  const quotes = db.all('quotes', q => q.task_id === t.id).sort(by('created_at'));
+  const pays = db.all('payments', x => x.task_id === t.id).sort(by('paid_on')); const acc = quotes.find(q => q.status === 'accepted');
+  const paid = pays.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+  const qCard = q => { const qc = q.contact_id && db.get('contacts', q.contact_id); const dp = q.amount_inc_gst && q.deposit_amount ? q.deposit_amount / q.amount_inc_gst * 100 : null; const expired = q.valid_until && q.valid_until < today() && q.status !== 'accepted';
+    return `<div class="card ${q.status === 'accepted' ? 'win' : ''}"><div class="segs" style="justify-content:space-between"><b>${esc(qc ? qc.name : 'Unknown')}</b>${statusPill(q.status === 'accepted' ? 'done' : q.status === 'declined' ? 'archived' : 'planning', [[q.status === 'accepted' ? 'done' : q.status === 'declined' ? 'archived' : 'planning', lbl(QUOTE_STATUS, q.status)]])}</div>
+    <p class="mono" style="font-size:24px;line-height:28px">${money(q.amount_inc_gst) || '...'}</p>
+    <dl><dt>Deposit</dt><dd>${q.deposit_amount ? money(q.deposit_amount) + (dp ? ` (${fmtN(dp)}%)` : '') : 'None'}</dd><dt>Valid until</dt><dd class="${expired ? 'warn' : ''}">${q.valid_until ? fmtDate(q.valid_until) + (expired ? ' (expired)' : '') : '...'}</dd></dl>
+    ${dp && dp > rules.max_deposit_pct ? `<p class="quote-warn">Deposit is over the ${rules.max_deposit_pct}% limit for home building work in NSW.</p>` : ''}
+    ${q.amount_inc_gst > rules.hbc_insurance_threshold ? '<p class="quote-warn">Over $20,000: needs an HBC insurance certificate before any deposit.</p>' : q.amount_inc_gst > rules.licence_threshold_inc_gst ? '<p class="tiny muted">Over $5,000: needs a written contract and a licensed contractor.</p>' : ''}
+    ${q.scope ? `<p class="small"><b>Includes:</b> ${esc(q.scope)}</p>` : ''}${q.exclusions ? `<p class="small"><b>Excludes:</b> ${esc(q.exclusions)}</p>` : ''}
+    ${q.document_id ? docsList([db.get('documents', q.document_id)].filter(Boolean)) : ''}
+    <div class="rxs" style="display:flex;gap:4px">${reactionsBar('quote', q.id)}</div>
+    <div class="segs">${q.status !== 'accepted' ? `<button class="btn sm pri" data-act="q-accept" data-id="${q.id}">Accept</button>` : ''}<button class="btn sm" data-act="q-edit" data-id="${q.id}">Edit</button></div></div>`; };
+  return sec('Who', `${c ? `<div class="list">${contactRow(c)}</div>` : ''}<div class="segs" style="margin-top:8px"><select class="in sel" style="flex:1" data-ch="t-contact" data-id="${t.id}" aria-label="Tradie for this job"><option value="">${c ? 'Change tradie...' : 'Choose a tradie...'}</option>${db.all('contacts').sort(by('name')).map(x => `<option value="${x.id}">${esc(x.name)}${x.trade ? ' · ' + esc(x.trade) : ''}</option>`).join('')}</select><button class="btn sm" data-act="contact-new" data-task="${t.id}">+ New</button></div>`) +
+    sec(`Quotes <span class="mono">${quotes.length}</span>`, `${quotes.length ? `<div class="cmp">${quotes.map(qCard).join('')}</div>` : '<p class="hint">Get three quotes for anything sizeable. Add each one here to compare them side by side.</p>'}`, `<button class="a" data-act="q-new" data-t="${t.id}">+ Quote</button>`) +
+    sec('Payments', `${pays.map(x => `<div class="row" style="min-height:52px"><div class="t"><b>${esc(lbl(PAY_KINDS, x.kind))} <span class="mono">${money(x.amount)}</span></b><small>${esc([fmtDate(x.paid_on), x.paid_by_user_id && (member(x.paid_by_user_id) || {}).display_name, x.method].filter(Boolean).join(' · '))}</small></div><button class="iconbtn" data-act="pay-del" data-id="${x.id}" aria-label="Remove payment">${ico('close', 16)}</button></div>`).join('')}
+      ${acc ? `<p class="mono small" style="margin-top:8px">Paid ${money(paid) || '$0'} of ${money(acc.amount_inc_gst)} · ${money(Math.max(0, acc.amount_inc_gst - paid)) || '$0'} to go</p>` : ''}`, `<button class="a" data-act="pay-new" data-t="${t.id}">+ Payment</button>`);
+}
+CHANGE['t-contact'] = el => { if (el.value) db.update('tasks', el.dataset.id, { contact_id: el.value }); };
+ACT['q-new'] = el => quoteSheet(null, el.dataset.t);
+ACT['q-edit'] = el => quoteSheet(el.dataset.id);
+function quoteSheet(qid, taskId) {
+  if (!qid) { const t = db.get('tasks', taskId); const q = db.insert('quotes', { task_id: taskId, project_id: t.project_id, contact_id: t.contact_id || null, status: 'received' }); qid = q.id; logActivity('quoted', 'task', taskId, `Added a quote for "${t.title}"`); }
+  openSheet(() => { const q = db.get('quotes', qid); if (!q) return null;
+    return sheetHead('Quote') + `${fSel('quotes', q, 'contact_id', 'From', db.all('contacts').sort(by('name')).map(c => [c.id, c.name]))}
+    <div class="grid2">${fNum('quotes', q, 'amount_inc_gst', 'Amount inc GST ($)')}${fNum('quotes', q, 'deposit_amount', 'Deposit asked ($)')}${fDate('quotes', q, 'valid_until', 'Valid until')}${fSel('quotes', q, 'status', 'Status', QUOTE_STATUS, { blank: false })}</div>
+    ${fArea('quotes', q, 'scope', 'What\'s included')}${fArea('quotes', q, 'exclusions', 'What\'s not included')}
+    ${q.document_id ? docsList([db.get('documents', q.document_id)].filter(Boolean)) : ''}
+    <div class="acts"><label class="btn sm">${ico('photo', 16)}${q.document_id ? 'Replace' : 'Attach'} quote (photo or PDF)<input type="file" accept="image/*,application/pdf" class="sr" data-upload="quote-doc" data-id="${q.id}"></label><button class="btn sm danger" data-act="del" data-t="quotes" data-id="${q.id}" data-l="Quote deleted">${ico('trash', 16)}Delete</button><button class="btn pri sm" data-act="sheet-close">Done</button></div>`; });
+}
+ACT['q-accept'] = el => {
+  const q = db.get('quotes', el.dataset.id); const others = db.all('quotes', x => x.task_id === q.task_id && x.id !== q.id && x.status !== 'declined');
+  db.update('quotes', q.id, { status: 'accepted' }); others.forEach(x => db.update('quotes', x.id, { status: 'declined' }));
+  const t = db.get('tasks', q.task_id); if (t) db.update('tasks', t.id, { contact_id: q.contact_id || t.contact_id, cost_estimate: q.amount_inc_gst ?? t.cost_estimate });
+  logActivity('decided', 'quote', q.id, `Accepted the ${money(q.amount_inc_gst)} quote from ${(db.get('contacts', q.contact_id) || {}).name || 'a tradie'}`);
+  toast('Quote accepted', () => { db.update('quotes', q.id, { status: 'received' }); others.forEach(x => db.update('quotes', x.id, { status: 'received' })); });
+};
+ACT['pay-new'] = el => {
+  const t = db.get('tasks', el.dataset.t); const acc = acceptedQuote(t.id);
+  openSheet(sheetHead('Record a payment') + `<form data-submit="pay-new" data-t="${t.id}">
+    <div class="grid2"><label class="f"><span>What for</span><select name="kind">${PAY_KINDS.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select></label><label class="f"><span>Amount ($)</span><input name="amount" class="mono" inputmode="decimal" required data-autofocus></label>
+    <label class="f"><span>Paid on</span><input type="date" name="paid_on" value="${today()}"></label><label class="f"><span>Paid by</span><select name="paid_by">${S.members.map(m => `<option value="${m.user_id}" ${m.user_id === S.user.id ? 'selected' : ''}>${esc(m.display_name)}</option>`).join('')}</select></label></div>
+    <label class="f"><span>How (optional)</span><input name="method" placeholder="Bank transfer, card"></label>
+    ${acc ? `<p class="hint">Accepted quote: ${money(acc.amount_inc_gst)}. Deposits over ${setting('nsw_rules', DEFAULT_SETTINGS().nsw_rules).max_deposit_pct}% aren't allowed for home building work.</p>` : ''}
+    <div class="acts"><button type="button" class="btn ghost" data-act="sheet-close">Cancel</button><button class="btn pri">Save</button></div></form>`);
+};
+SUBMIT['pay-new'] = (f, fd) => {
+  const amount = num(String(fd.get('amount') || '').replace(/[$,]/g, '')); if (!amount) { toast('Enter an amount'); return; }
+  const t = db.get('tasks', f.dataset.t); const acc = acceptedQuote(t.id); const kind = fd.get('kind'); const max = setting('nsw_rules', DEFAULT_SETTINGS().nsw_rules).max_deposit_pct;
+  db.insert('payments', { task_id: t.id, project_id: t.project_id, quote_id: acc ? acc.id : null, contact_id: t.contact_id || null, amount, kind, paid_on: fd.get('paid_on') || today(), paid_by_user_id: fd.get('paid_by') || S.user.id, method: (fd.get('method') || '').trim() || null });
+  logActivity('paid', 'task', t.id, `Paid ${money(amount)} for "${t.title}"`); closeSheet();
+  if (kind === 'deposit' && acc && acc.amount_inc_gst && amount > acc.amount_inc_gst * max / 100) toast(`That deposit is over ${max}% of the quote`);
+};
+ACT['pay-del'] = el => softDelete('payments', el.dataset.id, 'Payment removed');
+
+/* ===== Documents: receipts, warranties, certificates ===== */
+const DOC_KINDS = [['receipt', 'Receipt'], ['invoice', 'Invoice'], ['warranty', 'Warranty'], ['manual', 'Manual'], ['certificate', 'Compliance certificate'], ['quote', 'Quote'], ['contract', 'Contract'], ['council', 'Council'], ['other', 'Other']];
+function docsList(list) {
+  if (!list.length) return '<p class="empty" style="padding:6px 0">None yet.</p>';
+  return `<div class="list">${list.sort(by('doc_date', -1)).map(d => { const a = d.asset_id && db.getAny('assets', d.asset_id); const img = a && /^image\//.test(a.mime || ''); const soon = d.expires_on && d.expires_on >= today() && d.expires_on <= addDays(today(), 90);
+    return `<div class="row" style="min-height:56px">${img ? `<img data-asset="${a.id}" data-thumb="1" alt="" style="width:40px;height:40px;object-fit:cover;border-radius:2px;flex:none;background:var(--chip)">` : `<span class="fav">${a ? 'PDF' : '·'}</span>`}
+      <div class="t"><b style="font-size:14px">${esc(d.title)}</b><small>${esc(lbl(DOC_KINDS, d.kind))}${d.doc_date ? ' · ' + fmtDate(d.doc_date) : ''}${d.expires_on ? ` · <span class="${soon ? 'warn' : d.expires_on < today() ? 'muted' : ''}">${d.expires_on < today() ? 'expired' : 'until'} ${fmtDate(d.expires_on)}</span>` : ''}</small></div>
+      <div class="r">${a ? `<button class="iconbtn" data-act="doc-open" data-id="${a.id}" aria-label="Open ${attr(d.title)}">${ico('open', 18)}</button>` : ''}<button class="iconbtn" data-act="doc-del" data-id="${d.id}" aria-label="Delete ${attr(d.title)}">${ico('close', 16)}</button></div></div>`; }).join('')}</div>`;
+}
+function docForm(ctx) {
+  return `<form data-submit="doc-add" data-ctx='${attr(JSON.stringify(ctx))}' class="card pad" style="margin-top:10px"><div class="grid2"><label class="f"><span>Type</span><select name="kind">${DOC_KINDS.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select></label><label class="f"><span>Name</span><input name="title" placeholder="Bunnings receipt" autocomplete="off"></label>
+    <label class="f"><span>Expires (warranties)</span><input type="date" name="expires_on"></label><label class="f"><span>Photo or PDF</span><input type="file" name="file" accept="image/*,application/pdf"></label></div><div class="acts" style="margin-top:0"><button class="btn sm pri">Add</button></div></form>`;
+}
+SUBMIT['doc-add'] = async (f, fd) => {
+  const file = fd.get('file'); const ctx = JSON.parse(f.dataset.ctx || '{}'); const kind = fd.get('kind');
+  const title = (fd.get('title') || '').trim() || (file && file.name ? file.name.replace(/\.[^.]+$/, '') : lbl(DOC_KINDS, kind));
+  let asset = null; if (file && file.size) { try { asset = await addFile(file); } catch (e) { toast(e.message); return; } }
+  if (!asset && !fd.get('expires_on')) { toast('Attach a photo or PDF'); return; }
+  db.insert('documents', { kind, title, asset_id: asset ? asset.id : null, doc_date: today(), expires_on: fd.get('expires_on') || null, ...ctx }); f.reset(); toast('Saved');
+};
+ACT['doc-open'] = async el => { const u = await assetUrl(el.dataset.id, false); if (u) window.open(u, '_blank'); else toast('Not available offline yet'); };
+ACT['doc-del'] = el => softDelete('documents', el.dataset.id, 'Document deleted');
+VIEWS.documents = () => {
+  const end = addDays(today(), 90);
+  const exp = [...db.all('documents', d => d.expires_on && d.expires_on >= today() && d.expires_on <= end).map(d => ({ title: d.title, date: d.expires_on, href: d.project_id ? '#/project/' + d.project_id + '/files' : d.item_id ? '#/item/' + d.item_id : '#/documents' })),
+    ...db.all('items', i => i.warranty_until && i.warranty_until >= today() && i.warranty_until <= end).map(i => ({ title: i.name + ' warranty', date: i.warranty_until, href: '#/item/' + i.id }))].sort(by('date'));
+  const all = db.all('documents'); const kinds = DOC_KINDS.filter(([k]) => all.some(d => d.kind === k));
+  const html = ph('Receipts & warranties', { label: 'House', back: '#/house', backLabel: 'House' }) +
+    (exp.length ? sec('Expiring in the next 90 days', `<div class="list">${exp.map(x => `<a class="row" href="${x.href}"><div class="t"><b>${esc(x.title)}</b><small class="warn">Expires ${fmtDate(x.date)}</small></div></a>`).join('')}</div>`) : '') +
+    kinds.map(([k, l]) => sec(l + 's', docsList(all.filter(d => d.kind === k)))).join('') + sec('Add a document', docForm({}));
+  return { html, section: 'house', narrow: true };
+};
+PTAB.files = p => `${docsList(db.all('documents', d => d.project_id === p.id || (d.item_id && (db.get('items', d.item_id) || {}).project_id === p.id)))}${docForm({ project_id: p.id })}
+  <p class="hint" style="margin-top:10px">Receipts, invoices, warranties, compliance certificates and council letters for this project.</p>`;
+
+/* "Got it": price paid, receipt, warranty */
+ACT['got-details'] = el => {
+  const i = db.get('items', el.dataset.id);
+  openSheet(sheetHead('Bought: ' + esc(i.name)) + `<form data-submit="got-details" data-id="${i.id}">
+    <div class="grid2"><label class="f"><span>Price paid each ($)</span><input name="price" class="mono" inputmode="decimal" value="${attr(i.unit_price ?? '')}" data-autofocus></label><label class="f"><span>Quantity</span><input name="qty" class="mono" inputmode="decimal" value="${attr(i.qty ?? 1)}"></label>
+    <label class="f"><span>Bought on</span><input type="date" name="on" value="${attr(i.delivered_on || today())}"></label><label class="f"><span>Warranty until</span><input type="date" name="warranty" value="${attr(i.warranty_until || '')}"></label></div>
+    <label class="f"><span>Receipt (photo or PDF, optional)</span><input type="file" name="file" accept="image/*,application/pdf" capture="environment"></label>
+    <div class="acts"><button type="button" class="btn ghost" data-act="sheet-close">Skip</button><button class="btn pri">Save</button></div></form>`);
+};
+SUBMIT['got-details'] = async (f, fd) => {
+  const i = db.get('items', f.dataset.id); const file = fd.get('file'); const price = num(String(fd.get('price') || '').replace(/[$,]/g, ''));
+  const patch = { unit_price: price ?? i.unit_price, qty: num(fd.get('qty')) || i.qty, delivered_on: fd.get('on') || today(), warranty_until: fd.get('warranty') || null };
+  if (!['delivered', 'installed'].includes(i.status)) patch.status = 'delivered';
+  db.update('items', i.id, patch);
+  if (file && file.size) { try { const a = await addFile(file); db.insert('documents', { kind: 'receipt', title: `${i.store || 'Receipt'}: ${i.name}`, asset_id: a.id, doc_date: patch.delivered_on, expires_on: patch.warranty_until, item_id: i.id, project_id: i.project_id }); } catch (e) { toast(e.message); } }
+  closeBuyTaskIfDone(i.task_id); closeSheet(); toast('Saved');
+};
+
+/* ===== Compare options (item alternatives) and decisions ===== */
+function altIds(iid) { const s = new Set(); db.all('item_alternatives', a => a.item_id === iid || a.alt_item_id === iid).forEach(a => { s.add(a.item_id); s.add(a.alt_item_id); }); s.delete(iid); return [...s]; }
+function itemDecision(iid) { return db.find('decisions', d => db.all('decision_options', o => o.decision_id === d.id && o.target_type === 'item' && o.target_id === iid).length > 0); }
+function alternativesBlock(i) {
+  const alts = altIds(i.id).map(id => db.get('items', id)).filter(Boolean); const d = itemDecision(i.id);
+  const chosen = d && d.status === 'decided' && d.outcome_option_id ? (db.get('decision_options', d.outcome_option_id) || {}).target_id : null;
+  const others = db.all('items', x => x.project_id === i.project_id && x.id !== i.id && !alts.includes(x)).sort(by('name'));
+  const card = x => { const link = primaryLink(x.id); const tot = (Number(x.unit_price) || 0);
+    return `<div class="card ${chosen === x.id ? 'win' : ''}">${x.image_asset_id ? `<img data-asset="${x.image_asset_id}" data-thumb="1" alt="" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:2px;background:var(--chip)">` : ''}
+      <a class="rl" href="#/item/${x.id}"><b>${esc(x.name)}</b></a>${chosen && chosen !== x.id ? '<span class="tiny muted">Not chosen</span>' : ''}
+      <dl><dt>Price</dt><dd>${x.unit_price != null ? money(tot) : '...'}</dd><dt>Store</dt><dd>${esc(x.store || (link && link.retailer) || '...')}</dd>${x.w_mm || x.d_mm || x.h_mm ? `<dt>Size</dt><dd>${[x.w_mm, x.d_mm, x.h_mm].map(v => v || '?').join(' × ')} mm</dd>` : ''}</dl>
+      <div class="rxs" style="display:flex;gap:4px">${reactionsBar('item', x.id)}</div>
+      ${chosen !== x.id ? `<button class="btn sm" data-act="alt-choose" data-id="${x.id}" data-of="${i.id}">Choose this one</button>` : '<span class="pill done">Chosen</span>'}</div>`; };
+  return `${alts.length ? `<div class="cmp">${[i, ...alts].map(card).join('')}</div>` : '<p class="hint">Weighing up options (lamp A or lamp B)? Link them here to compare side by side, react to each, and pick one.</p>'}
+    <div class="segs" style="margin-top:8px">${others.length ? `<select class="in sel" style="flex:1" data-ch="alt-add" data-id="${i.id}" aria-label="Compare with another item"><option value="">Compare with...</option>${others.map(x => `<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select>` : ''}<button class="btn sm" data-act="alt-new" data-id="${i.id}">+ New option</button></div>`;
+}
+CHANGE['alt-add'] = el => { if (!el.value) return; const a = el.dataset.id, b = el.value; db.upsertBy('item_alternatives', x => (x.item_id === a && x.alt_item_id === b) || (x.item_id === b && x.alt_item_id === a), { item_id: a, alt_item_id: b }); };
+ACT['alt-new'] = el => { const i = db.get('items', el.dataset.id); const v = prompt('Name or product link for the other option'); if (!v || !v.trim()) return; const u = firstUrl(v);
+  const n = db.insert('items', { project_id: i.project_id, task_id: i.task_id, name: v.replace(u, '').trim() || nameFromUrl(u) || retailerOf(u) + ' item', status: 'considering', store: u ? retailerOf(u) : i.store });
+  if (u) db.insert('item_links', { item_id: n.id, url: u, retailer: retailerOf(u), is_primary: true, price_checked_on: today() });
+  db.insert('item_alternatives', { item_id: i.id, alt_item_id: n.id }); };
+ACT['alt-choose'] = el => {
+  const win = db.get('items', el.dataset.id); const base = db.get('items', el.dataset.of); const group = [base, ...altIds(base.id).map(id => db.get('items', id)).filter(Boolean)];
+  let d = itemDecision(base.id);
+  if (!d) { d = db.insert('decisions', { project_id: base.project_id, question: `Which ${base.name.toLowerCase().split(' ').slice(0, 3).join(' ')}?`, status: 'open' }); group.forEach((x, k) => db.insert('decision_options', { decision_id: d.id, label: x.name, target_type: 'item', target_id: x.id, sort: k })); }
+  const opt = db.find('decision_options', o => o.decision_id === d.id && o.target_id === win.id) || db.insert('decision_options', { decision_id: d.id, label: win.name, target_type: 'item', target_id: win.id });
+  db.update('decisions', d.id, { status: 'decided', outcome_option_id: opt.id, decided_on: today() });
+  if (win.status === 'considering') db.update('items', win.id, { status: 'decided' });
+  group.filter(x => x.id !== win.id && x.status === 'decided').forEach(x => db.update('items', x.id, { status: 'considering' }));
+  logActivity('decided', 'decision', d.id, `Chose ${win.name}`); toast(`Chose ${win.name}. It's on the Shop list.`);
+};
+
+PTAB.decide = p => {
+  const ds = db.all('decisions', d => d.project_id === p.id).sort(by(d => (d.status === 'open' ? '0' : '1') + (d.decided_on || d.created_at)));
+  return `<form data-submit="dec-new" data-p="${p.id}" class="card pad" style="margin-bottom:12px"><div style="display:flex;gap:8px"><input class="in" name="question" placeholder="What do you need to decide? e.g. Which tile for the splashback?" autocomplete="off" aria-label="New decision"><button class="btn pri sm" style="min-height:44px">Add</button></div></form>
+  ${ds.map(decisionCard).join('') || '<p class="empty">No decisions yet. Add a question, then the options (items, mood board pins, quotes or plain text). Each of you votes; pick one and note why.</p>'}`;
+};
+SUBMIT['dec-new'] = (f, fd) => { const q = (fd.get('question') || '').trim(); if (!q) return; db.insert('decisions', { project_id: f.dataset.p, question: q, status: 'open' }); };
+function optTarget(o) {
+  if (o.target_type === 'item') { const i = db.get('items', o.target_id); return i ? { img: i.image_asset_id, sub: [money(i.unit_price), i.store].filter(Boolean).join(' · '), href: '#/item/' + i.id } : null; }
+  if (o.target_type === 'moodboard_element') { const e = db.get('moodboard_elements', o.target_id); return e ? { img: e.asset_id, hex: e.hex, sub: e.caption || e.body || '' } : null; }
+  if (o.target_type === 'quote') { const q = db.get('quotes', o.target_id); return q ? { sub: [money(q.amount_inc_gst), (db.get('contacts', q.contact_id) || {}).name].filter(Boolean).join(' · '), href: q.task_id ? '#/task/' + q.task_id : null } : null; }
+  if (o.target_type === 'finish') { const f = db.get('finishes', o.target_id); return f ? { hex: f.hex, sub: [f.brand, lbl(SHEENS, f.sheen)].filter(Boolean).join(' · '), href: '#/paint/' + f.id } : null; }
+  return null;
+}
+function decisionCard(d) {
+  const opts = db.all('decision_options', o => o.decision_id === d.id).sort(by('sort')); const votes = db.all('decision_votes', v => v.decision_id === d.id);
+  const p = db.get('projects', d.project_id); const pickable = p ? [
+    ...db.all('items', i => i.project_id === p.id).map(i => ['item:' + i.id, 'Item: ' + i.name]),
+    ...db.all('moodboard_elements', e => e.project_id === p.id && e.pinned).map(e => ['moodboard_element:' + e.id, 'Pin: ' + (e.caption || e.body || e.link_title || 'image')]),
+    ...db.all('quotes', q => q.project_id === p.id).map(q => ['quote:' + q.id, 'Quote: ' + [(db.get('contacts', q.contact_id) || {}).name, money(q.amount_inc_gst)].filter(Boolean).join(' ')]),
+    ...db.all('finishes', f => f.kind === 'paint').map(f => ['finish:' + f.id, 'Paint: ' + f.name])] : [];
+  const card = o => { const t = optTarget(o) || {}; const vs = votes.filter(v => v.option_id === o.id); const mine = vs.some(v => v.user_id === S.user.id); const win = d.outcome_option_id === o.id;
+    return `<div class="card ${win ? 'win' : ''}">${t.img ? `<img data-asset="${t.img}" data-thumb="1" alt="" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:2px;background:var(--chip)">` : t.hex ? `<div style="height:70px;background:${attr(t.hex)};border-radius:1px"></div>` : ''}
+      ${t.href ? `<a class="rl" href="${t.href}"><b>${esc(o.label)}</b></a>` : `<b>${esc(o.label)}</b>`}${t.sub ? `<span class="tiny muted">${esc(t.sub)}</span>` : ''}
+      <div class="segs">${vs.map(v => whoChip(v.user_id)).join('')}${d.status === 'open' ? `<button class="chip ${mine ? 'on' : ''}" data-act="vote" data-d="${d.id}" data-o="${o.id}" aria-pressed="${mine}">${mine ? 'My vote' : 'Vote'}</button>` : ''}</div>
+      ${d.status === 'open' ? `<button class="btn sm" data-act="dec-pick" data-d="${d.id}" data-o="${o.id}">Decide on this</button>` : win ? '<span class="pill done">Chosen</span>' : ''}</div>`; };
+  return `<div class="card pad" style="margin-bottom:14px"><div class="segs" style="justify-content:space-between;margin-bottom:10px"><input class="ie" style="font-family:var(--font-display);font-size:22px;line-height:28px;flex:1" ${bind('decisions', d.id, 'question')} value="${attr(d.question)}" aria-label="Question">${d.status === 'decided' ? '<span class="pill done">Decided</span>' : '<span class="pill planning">Open</span>'}</div>
+    ${opts.length ? `<div class="cmp">${opts.map(card).join('')}</div>` : '<p class="hint">Add the options below.</p>'}
+    ${d.status === 'decided' ? `<div style="margin-top:12px">${fText('decisions', d, 'reason', 'Why we chose it', { ph: 'Cheaper, and the colour works with the floor' })}<p class="tiny muted">Decided ${fmtDate(d.decided_on)} · <button class="a" style="font-size:12px" data-act="dec-reopen" data-d="${d.id}">Reopen</button></p></div>`
+    : `<form data-submit="opt-add" data-d="${d.id}" class="segs" style="margin-top:10px"><select class="in sel" name="pick" style="flex:1" aria-label="Pick an option">${pickable.length ? `<option value="">Pick from this project...</option>${pickable.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('')}` : '<option value="">Nothing to pick yet</option>'}</select><input class="in" name="label" placeholder="or type an option" style="flex:1" aria-label="Option"><button class="btn sm" style="min-height:44px">Add option</button></form>`}
+    <details style="margin-top:10px"><summary class="small">Comments (${db.all('comments', c => c.target_type === 'decision' && c.target_id === d.id).length})</summary>${commentsBox('decision', d.id)}</details>
+    <div class="acts"><button class="btn sm ghost danger" data-act="del" data-t="decisions" data-id="${d.id}" data-l="Decision deleted">Delete</button></div></div>`;
+}
+SUBMIT['opt-add'] = (f, fd) => {
+  const pick = fd.get('pick'); const text = (fd.get('label') || '').trim(); const did = f.dataset.d; const n = db.all('decision_options', o => o.decision_id === did).length;
+  if (pick) { const [tt, tid] = pick.split(':'); const l = ($('select[name=pick] option:checked', f) || {}).textContent || ''; db.insert('decision_options', { decision_id: did, target_type: tt, target_id: tid, label: l.replace(/^(Item|Pin|Quote|Paint): /, ''), sort: n }); }
+  else if (text) db.insert('decision_options', { decision_id: did, label: text, sort: n });
+};
+ACT.vote = el => { const { d, o } = el.dataset; const ex = db.find('decision_votes', v => v.decision_id === d && v.user_id === S.user.id);
+  if (ex && ex.option_id === o) db.remove('decision_votes', ex.id); else db.upsertBy('decision_votes', v => v.decision_id === d && v.user_id === S.user.id, { decision_id: d, option_id: o, user_id: S.user.id }); };
+ACT['dec-pick'] = el => { const { d, o } = el.dataset; const opt = db.get('decision_options', o); const dec = db.get('decisions', d);
+  db.update('decisions', d, { status: 'decided', outcome_option_id: o, decided_on: today() });
+  if (opt.target_type === 'item') { const i = db.get('items', opt.target_id); if (i && i.status === 'considering') db.update('items', i.id, { status: 'decided' }); }
+  if (opt.target_type === 'moodboard_element') db.update('moodboard_elements', opt.target_id, { pinned: true });
+  if (opt.target_type === 'quote') ACT['q-accept']({ dataset: { id: opt.target_id } });
+  logActivity('decided', 'decision', d, `Decided "${dec.question}": ${opt.label}`); };
+ACT['dec-reopen'] = el => db.update('decisions', el.dataset.d, { status: 'open', outcome_option_id: null, decided_on: null });
+
+/* ===== Money ===== */
+VIEWS.money = () => {
+  const ps = db.all('projects', p => !p.is_template); const stats = new Map(ps.map(p => [p.id, projectStats(p)]));
+  const live = ps.filter(p => p.status !== 'archived' || stats.get(p.id).spend);
+  const budget = live.reduce((s, p) => s + (Number(p.budget_estimate) || 0), 0); const spent = live.reduce((s, p) => s + stats.get(p.id).spend, 0);
+  const toBuy = db.all('items', i => i.status === 'decided').reduce((s, i) => s + (Number(i.unit_price) || 0) * (Number(i.qty) || 1), 0);
+  const owing = db.all('quotes', q => q.status === 'accepted').map(q => { const paid = db.all('payments', x => x.quote_id === q.id || (x.task_id && x.task_id === q.task_id)).reduce((s, x) => s + (Number(x.amount) || 0), 0); return { q, left: Math.max(0, (Number(q.amount_inc_gst) || 0) - paid) }; }).filter(x => x.left > 0);
+  const owingTotal = owing.reduce((s, x) => s + x.left, 0);
+  // spend by month (last 12 months)
+  const months = []; const d0 = new Date(); for (let i = 11; i >= 0; i--) { const d = new Date(d0.getFullYear(), d0.getMonth() - i, 1); months.push(`${d.getFullYear()}-${pad2(d.getMonth() + 1)}`); }
+  const byMonth = Object.fromEntries(months.map(m => [m, 0])); const addM = (date, amt) => { const m = (date || '').slice(0, 7); if (m in byMonth) byMonth[m] += amt; };
+  db.all('items', i => ['ordered', 'delivered', 'installed'].includes(i.status)).forEach(i => addM(i.delivered_on || i.ordered_on || isoDay(i.updated_at), (Number(i.unit_price) || 0) * (Number(i.qty) || 1)));
+  db.all('payments').forEach(x => addM(x.paid_on, Number(x.amount) || 0));
+  db.all('tasks', t => t.type !== 'buy' && t.cost_actual).forEach(t => addM(isoDay(t.completed_at || t.updated_at), Number(t.cost_actual) || 0));
+  const byRoom = new Map(); for (const p of live) { const sp = projectSpaces(p.id); const s = stats.get(p.id).spend; if (!s) continue; (sp.length ? sp : [{ name: 'No room' }]).forEach(r => byRoom.set(r.name, (byRoom.get(r.name) || 0) + s / (sp.length || 1))); }
+  const byCat = new Map(); for (const p of live) { const s = stats.get(p.id).spend; if (s) byCat.set(catName(p.category_id) || 'Other', (byCat.get(catName(p.category_id) || 'Other') || 0) + s); }
+  const maxM = Math.max(1, ...Object.values(byMonth));
+  const bars = (entries, max) => `<div class="bars">${entries.map(([l, v, cap, href]) => `<div class="b"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${href ? `<a href="${href}" style="text-decoration:none">${esc(l)}</a>` : esc(l)}</span><span class="tr"><i class="${cap && v > cap ? 'over' : ''}" style="width:${Math.min(100, v / max * 100)}%"></i>${cap ? `<em style="left:${Math.min(100, cap / max * 100)}%"></em>` : ''}</span><span class="mono small">${money(v) || '$0'}${cap ? ` / ${money(cap)}` : ''}</span></div>`).join('')}</div>`;
+  const projRows = live.filter(p => stats.get(p.id).spend || p.budget_estimate).sort(by(p => -stats.get(p.id).spend)).map(p => [p.title, stats.get(p.id).spend, Number(p.budget_estimate) || 0, '#/project/' + p.id]);
+  const maxP = Math.max(1, ...projRows.map(r => Math.max(r[1], r[2] * 1.15)));
+  const html = ph('Money', { label: 'House', back: '#/house', backLabel: 'House' }) +
+    `<div class="kv card pad"><div><small>Spent</small><b class="mono">${money(spent) || '$0'}</b></div><div><small>Budgets</small><b class="mono">${money(budget) || '$0'}</b></div><div><small>Still to pay tradies</small><b class="mono">${money(owingTotal) || '$0'}</b></div><div><small>On the Shop list</small><b class="mono">${money(toBuy) || '$0'}</b></div></div>` +
+    (owing.length ? sec('Still to pay', `<div class="list">${owing.map(({ q, left }) => { const t = db.get('tasks', q.task_id); return `<a class="row" href="${t ? '#/task/' + t.id : '#/money'}"><div class="t"><b>${esc((db.get('contacts', q.contact_id) || {}).name || 'Tradie')}</b><small>${esc(t ? t.title : '')}</small></div><span class="mono small">${money(left)}</span></a>`; }).join('')}</div>`) : '') +
+    sec('By project', projRows.length ? bars(projRows, maxP) + '<p class="tiny muted" style="margin-top:6px">The line marks the budget.</p>' : '<p class="empty">No spending yet.</p>') +
+    sec('By month', bars(months.map(m => [MON[Number(m.slice(5)) - 1] + ' ' + m.slice(2, 4), byMonth[m]]), maxM)) +
+    (byRoom.size ? sec('By room', bars([...byRoom.entries()].sort((a, b) => b[1] - a[1]), Math.max(...byRoom.values()))) : '') +
+    (byCat.size ? sec('By type of work', bars([...byCat.entries()].sort((a, b) => b[1] - a[1]), Math.max(...byCat.values()))) : '') +
+    '<p class="tiny muted sec">Spent = items ordered or bought, payments to tradies, and actual costs on jobs. Projects in more than one room are split evenly between them.</p>';
+  return { html, section: 'house', narrow: true };
+};
+
+/* ===== Home care ===== */
+const CARE_SUGGESTIONS = [['Test smoke alarms', 12, 'month'], ['Clean gutters', 6, 'month'], ['Clean air con filters', 3, 'month'], ['Clean range hood filter', 3, 'month'], ['Termite inspection', 12, 'month'], ['Service hot water system', 12, 'month'], ['Clean dryer vent', 6, 'month'], ['Check and reseal deck', 12, 'month'], ['Flush and check taps for leaks', 12, 'month'], ['Clean windows and tracks', 6, 'month']];
+const careNext = (from, n, unit) => { const d = pdate(from); if (unit === 'week') d.setDate(d.getDate() + 7 * n); else if (unit === 'year') d.setFullYear(d.getFullYear() + n); else d.setMonth(d.getMonth() + n); return dstr(d); };
+const everyText = r => `Every ${r.every_n > 1 ? r.every_n + ' ' : ''}${r.every_unit}${r.every_n > 1 ? 's' : ''}`;
+function careRow(r) {
+  const sp = r.space_id && db.get('spaces', r.space_id); const late = r.next_due && r.next_due < today();
+  return `<div class="row" style="min-height:60px"><div class="t"><b>${esc(r.title)}</b><small>${esc([sp && sp.name, everyText(r)].filter(Boolean).join(' · '))} · <span class="${late ? 'warn' : ''}">${r.next_due ? (late ? 'Overdue since ' : 'Due ') + fmtDate(r.next_due) : 'No date'}</span>${r.last_done ? ' · last done ' + fmtDate(r.last_done) : ''}</small></div>
+    <div class="r"><button class="btn sm" data-act="care-done" data-id="${r.id}">Done</button><button class="iconbtn" data-act="care-edit" data-id="${r.id}" aria-label="Edit ${attr(r.title)}">${ico('right', 16)}</button></div></div>`;
+}
+VIEWS.homecare = () => {
+  const list = db.all('recurring_tasks').sort(by(r => r.next_due || '9999')); const have = new Set(list.map(r => r.title.toLowerCase()));
+  const sugg = CARE_SUGGESTIONS.filter(([t]) => !have.has(t.toLowerCase()));
+  const html = ph('Home care', { label: 'House', back: '#/house', backLabel: 'House' }) +
+    (list.length ? `<div class="list">${list.map(careRow).join('')}</div>` : '<p class="empty">Regular jobs that keep the house in shape. They show on Today when due and in the calendar feed.</p>') +
+    (sugg.length ? sec('Suggestions', `<div class="chips">${sugg.map(([t, n, u]) => `<button class="chip dash" data-act="care-sugg" data-t="${attr(t)}" data-n="${n}" data-u="${u}">+ ${esc(t)}</button>`).join('')}</div>`) : '') +
+    sec('Add your own', `<form data-submit="care-new" class="card pad"><label class="f"><span>Job</span><input name="title" required placeholder="Clean the pool filter" autocomplete="off"></label>
+      <div class="grid2"><label class="f"><span>Every</span><input name="n" class="mono" value="6" inputmode="numeric"></label><label class="f"><span>&nbsp;</span><select name="u" aria-label="Unit"><option value="week">weeks</option><option value="month" selected>months</option><option value="year">years</option></select></label></div><label class="f"><span>First due</span><input type="date" name="due" value="${today()}"></label>
+      <label class="f"><span>Room (optional)</span><select name="space"><option value="">None</option>${spaceOpts().map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('')}</select></label><div class="acts" style="margin-top:0"><button class="btn pri sm">Add</button></div></form>`);
+  return { html, section: 'house', narrow: true };
+};
+ACT['care-sugg'] = el => db.insert('recurring_tasks', { title: el.dataset.t, every_n: Number(el.dataset.n), every_unit: el.dataset.u, next_due: today() });
+SUBMIT['care-new'] = (f, fd) => { const title = (fd.get('title') || '').trim(); if (!title) return; db.insert('recurring_tasks', { title, every_n: Math.max(1, Math.round(num(fd.get('n')) || 1)), every_unit: fd.get('u'), next_due: fd.get('due') || today(), space_id: fd.get('space') || null }); f.reset(); };
+ACT['care-done'] = el => { const r = db.get('recurring_tasks', el.dataset.id); const prev = { last_done: r.last_done, next_due: r.next_due };
+  db.update('recurring_tasks', r.id, { last_done: today(), next_due: careNext(today(), r.every_n || 1, r.every_unit || 'month') }); logActivity('home_care', 'recurring_task', r.id, `Did "${r.title}"`);
+  toast(`Next due ${fmtDate(careNext(today(), r.every_n || 1, r.every_unit || 'month'))}`, () => db.update('recurring_tasks', r.id, prev)); };
+ACT['care-edit'] = el => { const id = el.dataset.id; openSheet(() => { const r = db.get('recurring_tasks', id); if (!r) return null; return sheetHead('Home care job') + `${fText('recurring_tasks', r, 'title', 'Job')}
+  <div class="grid2">${fNum('recurring_tasks', r, 'every_n', 'Every', { int: true })}${fSel('recurring_tasks', r, 'every_unit', 'Unit', [['week', 'Weeks'], ['month', 'Months'], ['year', 'Years']], { blank: false })}</div>${fDate('recurring_tasks', r, 'next_due', 'Next due')}
+  ${fSel('recurring_tasks', r, 'space_id', 'Room', spaceOpts())}${fArea('recurring_tasks', r, 'notes', 'Notes')}
+  <div class="acts"><button class="btn sm danger" data-act="del" data-t="recurring_tasks" data-id="${r.id}" data-l="Removed">${ico('trash', 16)}Delete</button><button class="btn pri sm" data-act="sheet-close">Done</button></div>`; }); };
+
+/* ===== Plan dates ===== */
+ACT['plan-dates'] = el => {
+  const pid = el.dataset.p; const [sat] = weekendDays(); const mode = viewPref('planmode', 'weekends');
+  const st = { start: mode === 'weekends' ? (sat < today() ? today() : sat) : today(), mode, hours: viewPref('planhours', '6'), keep: true };
+  openSheet(() => {
+    const p = db.get('projects', pid); if (!p) return null; const r = planDates(pid, st); SHEET.plan = st; SHEET.pid = pid;
+    return sheetHead('Plan dates') + `<p class="hint">Lays out the unfinished tasks in order, keeping drying gaps, from your start date. You can drag things around on the Timeline afterwards.</p>
+    <div class="grid2"><label class="f"><span>Start</span><input type="date" name="start" value="${attr(st.start)}" data-ch="plan-opt"></label>
+      <label class="f"><span>Work on</span><select name="mode" data-ch="plan-opt">${[['weekends', 'Weekends only'], ['any', 'Any day'], ['weekdays', 'Weekdays only']].map(([v, l]) => `<option value="${v}" ${st.mode === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+      <label class="f"><span>Hours a day</span><select name="hours" data-ch="plan-opt">${[2, 3, 4, 6, 8].map(h => `<option value="${h}" ${String(st.hours) === String(h) ? 'selected' : ''}>${h} hours</option>`).join('')}</select></label>
+      <label class="chk-row" style="align-self:end"><input type="checkbox" name="keep" data-ch="plan-opt" ${st.keep ? 'checked' : ''}>Keep dates already set</label></div>
+    ${r.plan.length ? `<div class="list" style="max-height:40vh;overflow:auto">${r.plan.map(x => `<div class="row" style="min-height:44px"><div class="t"><b style="font-size:14px">${esc(x.t.title)}</b><small>${esc(lbl(TIME_EST, x.t.time_estimate) || '1 hr')}</small></div><span class="mono small">${esc(x.start === x.end ? fmtDate(x.start, { dow: true }) : fmtDate(x.start, { dow: true }) + ' to ' + fmtDate(x.end, { dow: true }))}</span></div>`).join('')}</div>
+      <p class="small" style="margin-top:10px"><b>${fmtDate(r.start)} to ${fmtDate(r.end)}</b></p>` : '<p class="empty">No unfinished tasks to plan.</p>'}
+    <div class="acts"><button class="btn ghost" data-act="sheet-close">Cancel</button>${r.plan.length ? '<button class="btn pri" data-act="plan-apply">Use these dates</button>' : ''}</div>`;
+  });
+};
+CHANGE['plan-opt'] = el => { const st = SHEET.plan; if (!st) return; st[el.name] = el.type === 'checkbox' ? el.checked : el.value; if (el.name === 'mode') setPref('planmode', el.value); if (el.name === 'hours') setPref('planhours', el.value); refreshSheet(true); };
+ACT['plan-apply'] = () => {
+  const pid = SHEET.pid; const r = planDates(pid, SHEET.plan); const p = db.get('projects', pid);
+  const old = r.plan.map(x => [x.t.id, { start_date: x.t.start_date, end_date: x.t.end_date }]); const oldP = { start_date: p.start_date, end_date: p.end_date };
+  r.plan.forEach(x => db.update('tasks', x.t.id, { start_date: x.start, end_date: x.end }));
+  db.update('projects', pid, { start_date: r.start, end_date: r.end, status: ['idea', 'planning'].includes(p.status) ? 'ready' : p.status });
+  closeSheet(); toast(`Planned ${r.plan.length} tasks: ${fmtDate(r.start)} to ${fmtDate(r.end)}`, () => { old.forEach(([id, v]) => db.update('tasks', id, v)); db.update('projects', pid, oldP); }, { label: 'See timeline', fn: () => go('#/timeline') });
+};
 
 </script>
 </body>
