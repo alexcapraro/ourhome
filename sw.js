@@ -1,6 +1,6 @@
 /* Service worker: offline app shell + cached fonts and supabase-js.
    Supabase API, storage and realtime traffic is never cached. */
-const VERSION = 'house-v0.2.0';
+const VERSION = 'house-v0.2.1';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 const CDN = /^https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net)\//;
 

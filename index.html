@@ -408,7 +408,7 @@ const CONFIG = {
   appName: 'Our House',
 };
 
-const APP_VERSION = '0.2.0';
+const APP_VERSION = '0.2.1';
 const SUPABASE_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js';
 
 /* Writable columns per table, generated from supabase/schema.sql.
@@ -531,7 +531,7 @@ const db = {
   all(t, pred) { const out = []; for (const r of S.rows[t].values()) if (!r.deleted_at && (!pred || pred(r))) out.push(r); return out; },
   find(t, pred) { for (const r of S.rows[t].values()) if (!r.deleted_at && pred(r)) return r; return null; },
   findAny(t, pred) { for (const r of S.rows[t].values()) if (pred(r)) return r; return null; },
-  _put(t, row) { S.rows[t].set(row.id, row); persistQueue.push([t, row]); persistRow(); },
+  _put(t, row) { if (!row || !row.id) return; S.rows[t].set(row.id, row); persistQueue.push([t, row]); persistRow(); },
   insert(t, data) {
     const row = { id: uid(), household_id: S.household.id, created_by: S.user.id, created_at: nowIso(), updated_at: nowIso(), deleted_at: null, ...(ROW_DEFAULTS[t] || {}), ...data };
     this._put(t, row); enqueue({ kind: 'upsert', table: t, id: row.id, data: pick(t, row) }); notify(); return row;
@@ -581,7 +581,7 @@ async function loadCache() {
   await IDB.open();
   for (const [k, v] of await IDB.all('meta')) S.meta[k] = v;
   S.outbox = S.meta.outbox || []; S.seq = S.outbox.reduce((m, o) => Math.max(m, o.seq || 0), 0);
-  for (const [k, r] of await IDB.all('rows')) { const t = k.split('/')[0]; if (S.rows[t]) S.rows[t].set(r.id, r); }
+  for (const [k, r] of await IDB.all('rows')) { const t = k.split('/')[0]; if (!S.rows[t]) continue; if (r && typeof r === 'object' && r.id) S.rows[t].set(r.id, r); else IDB.del('rows', k); }
   S.members = S.meta.members || [];
 }
 
@@ -665,7 +665,9 @@ async function wipeLocal() {
 
 /* ---- pull ---- */
 function mergeRemote(t, row) {
-  if (!S.rows[t] || row.household_id !== S.household.id) return;
+  // Ignore anything that isn't a proper record for this house, rather than stopping the whole sync.
+  if (!row || typeof row !== 'object' || !row.id) { if (row !== undefined) diag('pull', `Skipped an empty ${t} record from the server`, JSON.stringify(row)); return; }
+  if (!S.rows[t] || !S.household || row.household_id !== S.household.id) return;
   let merged = row;
   for (const o of S.outbox) if (o.table === t && o.id === row.id && o.kind !== 'upload') merged = { ...merged, ...o.data };
   S.rows[t].set(row.id, merged); persistQueue.push([t, merged]); persistRow();
@@ -683,7 +685,8 @@ async function doPull() {
       const { data, error } = await S.sb.rpc('changes_since', { p_household: S.household.id, p_since: since, p_limit: LIMIT });
       if (error) { if (error.code === 'PGRST202' || /changes_since/.test(error.message || '')) { S.meta.rpcPull = false; break; } throw error; }
       let more = false;
-      for (const t of SYNC_TABLES) { const rows = (data && data[t]) || []; for (const r of rows) { mergeRemote(t, r); if (!cur[t] || r.updated_at > cur[t]) cur[t] = r.updated_at; } if (rows.length >= LIMIT) more = true; }
+      if (data && typeof data !== 'object') diag('pull', 'Unexpected reply from changes_since', String(data).slice(0, 300));
+      for (const t of SYNC_TABLES) { const rows = Array.isArray(data && data[t]) ? data[t] : []; for (const r of rows) { if (!r) { diag('pull', `Server sent an empty ${t} record`, ''); continue; } mergeRemote(t, r); if (r.updated_at && (!cur[t] || r.updated_at > cur[t])) cur[t] = r.updated_at; } if (rows.length >= LIMIT) more = true; }
       if (!more) { await saveMeta('cursors', cur); return; }
     }
     if (S.meta.rpcPull !== false) { await saveMeta('cursors', cur); return; }
@@ -694,7 +697,7 @@ async function doPull() {
     for (;;) {
       const { data, error } = await S.sb.from(t).select('*').eq('household_id', S.household.id).gt('updated_at', sinceQ).order('updated_at', { ascending: true }).range(from, from + page - 1);
       if (error) throw error;
-      for (const r of data) { mergeRemote(t, r); if (!cur[t] || r.updated_at > cur[t]) cur[t] = r.updated_at; }
+      for (const r of (data || [])) { if (!r) continue; mergeRemote(t, r); if (!cur[t] || r.updated_at > cur[t]) cur[t] = r.updated_at; }
       if (data.length < page) break; from += page;
     }
   };
@@ -803,7 +806,7 @@ async function flush() {
     }
     backoff = 2000; S.syncError = '';
   } catch (e) {
-    S.outbox.forEach(o => delete o.sending);
+    S.outbox.forEach(o => delete o.sending); diag('send', e.message || String(e), e.stack || JSON.stringify(e));
     S.syncError = e.message || String(e); if (!S.authLost) { clearTimeout(flush.retry); flush.retry = setTimeout(flush, backoff); backoff = Math.min(backoff * 2, 60000); }
   } finally { flushing = false; S.syncing = false; notifySync(); }
 }
@@ -818,23 +821,30 @@ async function discardAttention(i) {
   }
   notify();
 }
+/* Diagnostics: the last 30 problems, with stack traces, for "Copy error details" in Settings. */
+function diag(where, message, detail) {
+  const l = S.meta.diag || []; l.unshift({ at: nowIso(), v: APP_VERSION, where, message: String(message || '').slice(0, 500), detail: String(detail || '').slice(0, 1500) });
+  S.meta.diag = l.slice(0, 30); clearTimeout(diag.t); diag.t = setTimeout(() => IDB.db && saveMeta('diag', S.meta.diag), 300);
+}
+window.addEventListener('error', e => diag('page', e.message, (e.error && e.error.stack) || `${e.filename}:${e.lineno}`));
+window.addEventListener('unhandledrejection', e => diag('promise', (e.reason && e.reason.message) || String(e.reason), e.reason && e.reason.stack));
 function logSyncError(op, err) { const l = S.meta.syncErrors || []; l.unshift({ at: nowIso(), table: op.table, kind: op.kind, message: (err && (err.message || err.error)) || String(err) }); saveMeta('syncErrors', l.slice(0, 20)); console.warn('Sync set aside a change', op, err); }
 async function syncNow() {
   if (S.mode !== 'cloud' || !S.online) return;
-  try { await flush(); await pullAll(); S.syncError = ''; notify(); } catch (e) { S.syncError = e.message || String(e); }
+  try { await flush(); await pullAll(); S.syncError = ''; notify(); } catch (e) { S.syncError = e.message || String(e); diag('sync', S.syncError, e.stack || JSON.stringify(e)); }
   notifySync();
 }
 let rtChannel = null;
 function subscribeRealtime() {
   if (rtChannel) S.sb.removeChannel(rtChannel);
   rtChannel = S.sb.channel('house-' + S.household.id)
-    .on('postgres_changes', { event: '*', schema: 'public' }, p => {
+    .on('postgres_changes', { event: '*', schema: 'public' }, p => { try {
       if (p.table === 'household_members') { loadMembers().then(notify); return; }
       if (!S.rows[p.table]) return;
       if (p.eventType === 'DELETE') { if (p.old && p.old.id) { S.rows[p.table].delete(p.old.id); IDB.del('rows', p.table + '/' + p.old.id); } }
-      else if (p.new) { mergeRemote(p.table, p.new); const c = S.meta.cursors || {}; if (!c[p.table] || p.new.updated_at > c[p.table]) { c[p.table] = p.new.updated_at; saveMeta('cursors', c); } }
+      else if (p.new && p.new.id) { mergeRemote(p.table, p.new); const c = S.meta.cursors || {}; if (p.new.updated_at && (!c[p.table] || p.new.updated_at > c[p.table])) { c[p.table] = p.new.updated_at; saveMeta('cursors', c); } }
       notify();
-    })
+    } catch (e) { diag('live', e.message, e.stack); } })
     .subscribe();
 }
 const syncListeners = new Set();
@@ -2327,7 +2337,7 @@ VIEWS.settings = () => {
     ${S.mode === 'cloud' ? `<form data-submit="invite" style="display:flex;gap:8px;margin-top:10px"><input class="in" type="email" name="email" placeholder="Partner's email" required><input class="in" name="name" placeholder="Their name" style="max-width:160px"><button class="btn sm" style="min-height:44px">Invite</button></form><p class="hint" style="margin-top:8px">Create their login in Supabase first (Authentication → Users → Add user). When they sign in here they join this house automatically.</p>` : ''}`) +
   (attention.length ? sec(`Changes that didn't sync <span class="mono">${attention.length}</span>`, `<p class="small" style="margin-bottom:8px">The server refused these. Retry once you've fixed the cause, or Discard to go back to what the server has.</p>${attention.map((a, i) => `<div class="row" style="min-height:56px"><div class="t"><b style="font-size:14px">${esc(a.op.kind === 'upload' ? 'Photo upload' : (a.op.kind === 'upsert' ? 'New ' : 'Change to ') + a.op.table.replace(/_/g, ' '))}${a.op.data && (a.op.data.title || a.op.data.name || a.op.data.label) ? ': ' + esc(a.op.data.title || a.op.data.name || a.op.data.label) : ''}</b><small>${esc(a.message)} · ${ago(a.at)}</small></div><div class="r"><button class="btn sm" data-act="att-retry" data-i="${i}">Retry</button><button class="btn sm ghost danger" data-act="att-discard" data-i="${i}">Discard</button></div></div>`).join('')}`) : '') +
   sec('Sync', `<p><span class="sync ${st.cls}"><span class="dot"></span>${esc(st.text)}</span></p>
-    ${S.mode === 'cloud' ? `<p class="small muted" style="margin-top:8px">Connected to ${esc(domainOf(c.url))}. ${S.syncError ? `<span class="warn">Last error: ${esc(S.syncError)}</span>` : ''}</p><div class="acts" style="justify-content:flex-start"><button class="btn sm" data-act="sync-now">Sync now</button></div>${errs.length ? `<details style="margin-top:10px"><summary class="small">Changes the server rejected (${errs.length})</summary>${errs.map(e => `<p class="tiny mono muted">${esc(e.at.slice(0, 16))} ${esc(e.table)}: ${esc(e.message)}</p>`).join('')}</details>` : ''}`
+    ${S.mode === 'cloud' ? `<p class="small muted" style="margin-top:8px">Connected to ${esc(domainOf(c.url))}. ${S.syncError ? `<span class="warn">Last error: ${esc(S.syncError)}</span>` : ''}</p><div class="acts" style="justify-content:flex-start"><button class="btn sm" data-act="sync-now">Sync now</button>${(S.meta.diag || []).length ? `<button class="btn sm" data-act="copy-diag">Copy error details (${S.meta.diag.length})</button><button class="btn sm ghost" data-act="clear-diag">Clear</button>` : ''}</div>${errs.length ? `<details style="margin-top:10px"><summary class="small">Changes the server rejected (${errs.length})</summary>${errs.map(e => `<p class="tiny mono muted">${esc(e.at.slice(0, 16))} ${esc(e.table)}: ${esc(e.message)}</p>`).join('')}</details>` : ''}`
     : `<p class="small muted" style="margin-top:8px">Data is on this device only. Connect Supabase to share with your partner.</p><div class="acts" style="justify-content:flex-start"><button class="btn sm pri" data-act="go-connect">Connect Supabase</button></div>`}`) +
   (S.mode === 'cloud' ? sec('iPhone "Add to House" Shortcut', `<p class="small" style="margin-bottom:10px">Lets you share a link from Safari, Pinterest or Instagram straight into the Inbox. Setup steps are in the README.</p>
     ${tokens.map(t => `<div class="row" style="min-height:48px"><div class="t"><b>${esc(t.label)}</b><small>Created ${fmtDate(isoDay(t.created_at))}${t.last_used_at ? ' · last used ' + ago(t.last_used_at) : ''}</small></div><button class="btn sm danger" data-act="token-revoke" data-id="${t.id}">Revoke</button></div>`).join('')}
@@ -2358,6 +2368,12 @@ CHANGE.pd = el => { const pd = { ...setting('paint_defaults', DEFAULT_SETTINGS()
 CHANGE.sk = el => { const sk = { ...setting('skirting_defaults', DEFAULT_SETTINGS().skirting_defaults) }; sk[el.dataset.k] = num(el.value); setSetting('skirting_defaults', sk); };
 CHANGE.wip = el => setSetting('wip_limit', Math.max(1, Math.round(num(el.value) || 3)));
 SUBMIT.invite = async (f, fd) => { const email = fd.get('email').trim().toLowerCase(); const { error } = await S.sb.from('household_invites').insert({ household_id: S.household.id, email, display_name: (fd.get('name') || '').trim() || null }); if (error) toast(/duplicate/i.test(error.message) ? 'Already invited' : error.message); else { toast('Invite saved. They join when they sign in.'); f.reset(); } };
+ACT['copy-diag'] = async () => {
+  const info = { app: APP_VERSION, when: nowIso(), mode: S.mode, online: S.online, rpcPull: S.meta.rpcPull, outbox: S.outbox.length, attention: (S.meta.attention || []).length, syncError: S.syncError, browser: navigator.userAgent, rows: Object.fromEntries(SYNC_TABLES.map(t => [t, S.rows[t].size]).filter(x => x[1])), problems: S.meta.diag || [] };
+  const txt = JSON.stringify(info, null, 1);
+  try { await navigator.clipboard.writeText(txt); toast('Copied. Paste it to Claude.'); } catch { openSheet(sheetHead('Error details') + `<p class="hint">Select all and copy.</p><div class="code" style="max-height:50vh;overflow:auto;white-space:pre-wrap">${esc(txt)}</div>`); }
+};
+ACT['clear-diag'] = () => { S.meta.diag = []; saveMeta('diag', []); render(); };
 ACT['sync-now'] = () => { syncNow().then(() => toast(S.syncError ? 'Sync failed: ' + S.syncError : 'Synced')); };
 ACT.signout = async () => { if (!confirm('Sign out on this device? Unsynced changes stay on the device until you sign in again.')) return; await S.sb.auth.signOut(); S.household = null; render(); };
 ACT.wipe = async () => { if (!confirm('Remove all house data from this device? Anything synced to Supabase stays there.')) return; if (S.sb) await S.sb.auth.signOut(); await wipeLocal(); localStorage.removeItem('hp.mode'); location.reload(); };
@@ -2493,7 +2509,7 @@ async function afterSignIn(session) {
   await startCloud(session, h); if (!location.hash || location.hash === '#') location.hash = '#/today'; render();
 }
 
-async function reconnect() { try { await initSupabase(); const session = await currentSession(); if (session) await afterSignIn(session); } catch (e) { S.syncError = e.message; notifySync(); } }
+async function reconnect() { try { await initSupabase(); const session = await currentSession(); if (session) await afterSignIn(session); } catch (e) { S.syncError = e.message; diag('reconnect', e.message, e.stack); notifySync(); } }
 
 /* ===== Share target / deep links ===== */
 function handleIncomingShare() {
@@ -2520,6 +2536,7 @@ async function boot() {
       else { await saveMeta('lastUser', session.user.id); await afterSignIn(session); }
     } catch (e) {
       // Offline with cached data: keep working; sync resumes when back online.
+      diag('start', e.message, e.stack);
       if (S.household) { S.syncError = e.message || 'Offline'; } else { S.gate = navigator.onLine ? 'connect' : 'signin'; S.gateError = navigator.onLine ? '' : 'You\'re offline. Connect once to sign in.'; }
     }
   } else { S.gate = 'welcome'; }
